@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cuybwanxp4fip"]
+
+[ext_resource type="Texture2D" uid="uid://ble8vjcxcswy6" path="res://Distributie/Matei-Fuga.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="p0"]
+atlas = ExtResource("1")
+region = Rect2(62, 7, 423, 501)
+margin = Rect2(160, 47, 237, 99)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="p1"]
+atlas = ExtResource("1")
+region = Rect2(575, 7, 416, 497)
+margin = Rect2(165, 47, 244, 103)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="p2"]
+atlas = ExtResource("1")
+region = Rect2(1064, 6, 448, 472)
+margin = Rect2(154, 47, 212, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="p3"]
+atlas = ExtResource("1")
+region = Rect2(49, 518, 451, 505)
+margin = Rect2(145, 47, 209, 95)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="p4"]
+atlas = ExtResource("1")
+region = Rect2(557, 518, 446, 499)
+margin = Rect2(157, 47, 214, 101)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="p5"]
+atlas = ExtResource("1")
+region = Rect2(1053, 518, 473, 448)
+margin = Rect2(141, 47, 187, 152)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("p5")
+}],
+"loop": 1,
+"name": &"fuga",
+"speed": 12.0
+}]

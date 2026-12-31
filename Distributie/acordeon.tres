@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5dqhsw5gvyih"]
+
+[ext_resource type="Texture2D" uid="uid://c5obm3pgpkhx8" path="res://Distributie/Doina.png" id="1_a7uax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ymvi"]
+atlas = ExtResource("1_a7uax")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gojcm"]
+atlas = ExtResource("1_a7uax")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6iru"]
+atlas = ExtResource("1_a7uax")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c20rv"]
+atlas = ExtResource("1_a7uax")
+region = Rect2(1024, 0, 512, 512)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ymvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gojcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6iru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c20rv")
+}],
+"loop": 1,
+"name": &"acordeon",
+"speed": 4.65
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

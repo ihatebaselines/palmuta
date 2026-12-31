@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://biy8ndily65ry"]
+
+[ext_resource type="Texture2D" uid="uid://c5obm3pgpkhx8" path="res://Distributie/Doina.png" id="1_vk4hc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32ayg"]
+atlas = ExtResource("1_vk4hc")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp8ps"]
+atlas = ExtResource("1_vk4hc")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kffp"]
+atlas = ExtResource("1_vk4hc")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lo1k"]
+atlas = ExtResource("1_vk4hc")
+region = Rect2(512, 512, 512, 512)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32ayg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp8ps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kffp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lo1k")
+}],
+"loop": 1,
+"name": &"vioara",
+"speed": 5.6
+}]

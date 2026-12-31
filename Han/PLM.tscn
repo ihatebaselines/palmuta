@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Han/PLM-Studios.png" id="emblema"]
+[ext_resource type="AudioStream" path="res://Sunete/Lumina.ogg" id="lumina"]
+[ext_resource type="Script" path="res://Han/plm.gd" id="script"]
+
+[node name="PLMStudios" type="CanvasLayer"]
+layer = 99
+script = ExtResource("script")
+
+[node name="Fundal" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004, 0.016, 0.055, 1)
+
+[node name="Emblema" type="TextureRect" parent="Fundal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("emblema")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Uvertura" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("lumina")
+volume_db = -10.0

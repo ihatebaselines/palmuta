@@ -1,0 +1,1186 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Han/Cartea.png" id="carte"]
+
+[ext_resource type="Texture2D" path="res://Distributie/Pachet.png" id="mana"]
+
+[ext_resource type="Texture2D" path="res://Tarot/00-verso.png" id="1"]
+
+[ext_resource type="Texture2D" path="res://Han/Sigla.png" id="2"]
+
+[ext_resource type="Shader" path="res://Han/film.gdshader" id="film"]
+
+[ext_resource type="Texture2D" path="res://Han/Scoarta.png" id="broderie"]
+
+[ext_resource type="Texture2D" path="res://Han/Chenar.png" id="chenar"]
+
+[sub_resource type="StyleBoxEmpty" id="fila"]
+
+[sub_resource type="StyleBoxFlat" id="ruban"]
+bg_color = Color(0.61,0.12,0.1,1)
+border_width_bottom = 2
+border_color = Color(0.43,0.08,0.05,1)
+
+[sub_resource type="StyleBoxTexture" id="Catifea"]
+texture = ExtResource("chenar")
+region_rect = Rect2(5,118,619,991)
+content_margin_left = 66.0
+content_margin_top = 67.0
+content_margin_right = 66.0
+content_margin_bottom = 55.0
+
+[sub_resource type="StyleBoxTexture" id="Vin"]
+texture = ExtResource("chenar")
+region_rect = Rect2(624,187,623,157)
+content_margin_left = 26.0
+content_margin_right = 26.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Brad"]
+texture = ExtResource("chenar")
+region_rect = Rect2(624,421,623,157)
+content_margin_left = 26.0
+content_margin_right = 26.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Aur"]
+texture = ExtResource("chenar")
+region_rect = Rect2(624,656,623,157)
+content_margin_left = 26.0
+content_margin_right = 26.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Fum"]
+texture = ExtResource("chenar")
+region_rect = Rect2(624,889,623,157)
+content_margin_left = 26.0
+content_margin_right = 26.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="Cadru"]
+atlas = ExtResource("broderie")
+region = Rect2(0,0,576,1254)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="ArtStart"]
+texture = ExtResource("broderie")
+region_rect = Rect2(579,147,675,172)
+content_margin_left = 69.0
+content_margin_right = 22.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="ArtRapid"]
+texture = ExtResource("broderie")
+region_rect = Rect2(579,399,675,172)
+content_margin_left = 69.0
+content_margin_right = 22.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="ArtNou"]
+texture = ExtResource("broderie")
+region_rect = Rect2(579,654,675,172)
+content_margin_left = 69.0
+content_margin_right = 22.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="ArtInchide"]
+texture = ExtResource("broderie")
+region_rect = Rect2(579,913,675,172)
+content_margin_left = 69.0
+content_margin_right = 22.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="ShaderMaterial" id="Filtru"]
+shader = ExtResource("film")
+
+[sub_resource type="Gradient" id="Seara"]
+offsets = PackedFloat32Array(0, 0.41, 0.75,1)
+colors = PackedColorArray(0.06,0.016,0.033,0.99,0.086,0.017,0.046,0.9,0.07,0.012,0.02,0.38,0,0,0,0)
+
+[sub_resource type="GradientTexture2D" id="Fundal"]
+gradient = SubResource("Seara")
+width = 560
+height = 8
+fill_to = Vector2(1,0)
+
+[sub_resource type="SystemFont" id="Titlu"]
+font_names = PackedStringArray("Georgia", "Cambria", "Liberation Serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="Text"]
+font_names = PackedStringArray("Segoe UI", "Noto Sans")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="Tag"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.081, 0.036, 0.061, 0.94)
+border_width_bottom = 2
+border_color = Color(0.84, 0.49, 0.19, 0.86)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0,0,0,0.42)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="Carte"]
+content_margin_left = 28.0
+content_margin_top = 23.0
+content_margin_right = 28.0
+content_margin_bottom = 25.0
+bg_color = Color(0.102, 0.049, 0.076, 0.976)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.771, 0.492, 0.224, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(0,0,0,0.58)
+shadow_size = 22
+
+[sub_resource type="StyleBoxFlat" id="Buton"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.232, 0.106, 0.126, 1)
+border_width_left = 3
+border_color = Color(0.97, 0.643, 0.223, 1)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.59, 0.124, 0.153, 1)
+border_width_left = 5
+border_color = Color(1, 0.792, 0.272, 1)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Click"]
+bg_color = Color(0.983, 0.759, 0.364, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="Theme" id="Han"]
+default_font = SubResource("Text")
+default_font_size = 19
+Button/colors/font_color = Color(1,0.888,0.67,1)
+Button/colors/font_hover_color = Color(1,0.96,0.775,1)
+Button/colors/font_pressed_color = Color(0.135,0.036,0.07,1)
+Button/styles/normal = SubResource("Vin")
+Button/styles/hover = SubResource("Brad")
+Button/styles/focus = SubResource("Brad")
+Button/styles/pressed = SubResource("Aur")
+Button/styles/disabled = SubResource("Fum")
+Label/colors/font_color = Color(1,0.911,0.791,1)
+PanelContainer/styles/panel = SubResource("Tag")
+
+[sub_resource type="StyleBoxFlat" id="Vas"]
+bg_color = Color(0.055,0.01,0.02,0.91)
+border_color = Color(0.85,0.56,0.28,1)
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="Pelin"]
+bg_color = Color(0.55,0.87,0.29,1)
+shadow_color = Color(0.32,0.76,0.074,0.4)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="Rubin"]
+bg_color = Color(0.98,0.19,0.24,1)
+shadow_color = Color(0.99,0.078,0.12,0.48)
+shadow_size = 3
+
+[sub_resource type="Gradient" id="FumDeSeara"]
+offsets = PackedFloat32Array(0,0.33,0.63,1)
+colors = PackedColorArray(0.026,0.008,0.013,0,0.026,0.008,0.013,0.81,0.026,0.008,0.013,0.974,0.026,0.008,0.013,1)
+[sub_resource type="GradientTexture2D" id="UmbraTaifas"]
+gradient = SubResource("FumDeSeara")
+width = 4
+height = 512
+fill_from = Vector2(0,0)
+fill_to = Vector2(0,1)
+
+[node name="Interfata" type="CanvasLayer"]
+
+[node name="Ecran" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Han")
+
+[node name="Film" type="ColorRect" parent="Ecran"]
+z_index = -2
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("Filtru")
+
+[node name="Benzi" type="Control" parent="Ecran"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Sus" type="ColorRect" parent="Ecran/Benzi"]
+anchor_right = 1.0
+anchor_bottom = 0.125
+color = Color(0,0,0,1)
+mouse_filter = 2
+
+[node name="Jos" type="ColorRect" parent="Ecran/Benzi"]
+anchor_right = 1.0
+anchor_top = 0.875
+anchor_bottom = 1.0
+color = Color(0,0,0,1)
+mouse_filter = 2
+
+[node name="Sub" type="Label" parent="Ecran/Benzi"]
+anchor_right = 1.0
+anchor_top = 0.875
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.99,0.88,0.68,1)
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 21
+
+[node name="Pas" type="Label" parent="Ecran/Benzi"]
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_right = -42.0
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.8,0.74,0.645,0.83)
+theme_override_font_sizes/font_size = 14
+text = "SPACE     ·     Sari peste"
+
+[node name="Stat" type="PanelContainer" parent="Ecran"]
+visible = false
+offset_left = 26.0
+offset_top = 24.0
+mouse_filter = 2
+
+[node name="Linie" type="HBoxContainer" parent="Ecran/Stat"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Semn" type="TextureRect" parent="Ecran/Stat/Linie"]
+custom_minimum_size = Vector2(30,45)
+layout_mode = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="Label" parent="Ecran/Stat/Linie"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1,0.826,0.492,1)
+theme_override_font_sizes/font_size = 16
+text = "NIVEL  1"
+
+[node name="Stare" type="PanelContainer" parent="Ecran"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -419.0
+offset_right = -24.0
+offset_top = 24.0
+offset_bottom = 74.0
+grow_horizontal = 0
+
+[node name="Text" type="Label" parent="Ecran/Stare"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.762,0.97,0.661,1)
+horizontal_alignment = 1
+
+[node name="Masuri" type="HBoxContainer" parent="Ecran"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -401.0
+offset_right = -42.0
+offset_top = 66.0
+offset_bottom = 74.0
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="Tu" type="ProgressBar" parent="Ecran/Masuri"]
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("Vas")
+theme_override_styles/fill = SubResource("Pelin")
+show_percentage = false
+mouse_filter = 2
+
+[node name="Purcar" type="ProgressBar" parent="Ecran/Masuri"]
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("Vas")
+theme_override_styles/fill = SubResource("Rubin")
+fill_mode = 1
+show_percentage = false
+mouse_filter = 2
+
+[node name="Centru" type="Label" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -17.0
+offset_right = 12.0
+offset_bottom = 17.0
+theme_override_colors/font_outline_color = Color(0.08,0.02,0.03,0.92)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "•"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Button" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = 153.0
+offset_right = 141.0
+offset_bottom = 201.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("Tag")
+
+[node name="Mesaj" type="Control" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -455.0
+offset_right = 455.0
+offset_top = -76.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Ecran/Mesaj"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = -18.0
+mouse_filter = 2
+clip_text = true
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+horizontal_alignment = 1
+
+[node name="Dialog" type="PanelContainer" parent="Ecran"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -541.0
+offset_right = -33.0
+grow_vertical = 2
+pivot_offset = Vector2(219, 180)
+theme_override_styles/panel = SubResource("Catifea")
+
+[node name="Coloana" type="VBoxContainer" parent="Ecran/Dialog"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Sus" type="HBoxContainer" parent="Ecran/Dialog/Coloana"]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Sigiliu" type="TextureRect" parent="Ecran/Dialog/Coloana/Sus"]
+custom_minimum_size = Vector2(52, 74)
+layout_mode = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Identitate" type="VBoxContainer" parent="Ecran/Dialog/Coloana/Sus"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Rand" type="Label" parent="Ecran/Dialog/Coloana/Sus/Identitate"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.985,0.68,0.332,1)
+theme_override_font_sizes/font_size = 14
+text = "HANUL LUI PURCAR"
+
+[node name="Titlu" type="Label" parent="Ecran/Dialog/Coloana/Sus/Identitate"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 26
+text = "Adversar"
+autowrap_mode = 2
+
+[node name="Linie" type="ColorRect" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.76, 0.445, 0.213, 0.68)
+
+[node name="Replici" type="Label" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="A" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="B" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="C" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="D" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="E" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="F" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="G" type="Button" parent="Ecran/Dialog/Coloana"]
+custom_minimum_size = Vector2(0, 49)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_mode = 0
+
+[node name="Proba" type="Label" parent="Ecran"]
+visible = false
+offset_left = 176.0
+offset_top = 642.0
+offset_right = 1104.0
+offset_bottom = 690.0
+theme_override_styles/normal = SubResource("Tag")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Replica" type="Label" parent="Ecran"]
+visible = false
+offset_left = 333.0
+offset_top = 26.0
+offset_right = 892.0
+offset_bottom = 70.0
+theme_override_styles/normal = SubResource("Tag")
+theme_override_colors/font_color = Color(1.0,0.875,0.637,1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Joc" type="Control" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -315.0
+offset_right = 315.0
+offset_top = -347.0
+offset_bottom = -80.0
+mouse_filter = 2
+
+[node name="Pista" type="PanelContainer" parent="Ecran/Joc"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 5.0
+offset_right = 544.0
+offset_bottom = 49.0
+mouse_filter = 2
+
+[node name="Regula" type="Label" parent="Ecran/Joc/Pista"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0,0.83,0.481,1)
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Prima" type="TextureRect" parent="Ecran/Joc"]
+offset_left = 108.0
+offset_top = 65.0
+offset_right = 245.0
+offset_bottom = 256.0
+rotation = -0.084
+pivot_offset = Vector2(68,96)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="A doua" type="TextureRect" parent="Ecran/Joc"]
+offset_left = 246.0
+offset_top = 62.0
+offset_right = 383.0
+offset_bottom = 243.0
+pivot_offset = Vector2(68,96)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ultima" type="TextureRect" parent="Ecran/Joc"]
+offset_left = 385.0
+offset_top = 65.0
+offset_right = 522.0
+offset_bottom = 256.0
+rotation = 0.084
+pivot_offset = Vector2(68,96)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+
+[node name="Pachet" type="TextureButton" parent="Ecran/Joc"]
+offset_left = -317.0
+offset_top = 34.0
+offset_right = -24.0
+offset_bottom = 347.0
+focus_mode = 0
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = ExtResource("mana")
+mouse_default_cursor_shape = 2
+pivot_offset = Vector2(158,265)
+
+[node name="Sortiment" type="Control" parent="Ecran"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Doza0" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Doza1" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Doza2" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Doza3" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Doza4" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Doza5" type="Label" parent="Ecran/Sortiment"]
+offset_right = 146.0
+offset_bottom = 54.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.875,0.62,1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Tag")
+mouse_filter = 2
+
+[node name="Tarot" type="Control" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_right = 640.0
+offset_top = -720.0
+mouse_filter = 2
+
+[node name="Voal" type="ColorRect" parent="Ecran/Tarot"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.038,0.009,0.028,0.32)
+
+[node name="Marita" type="TextureRect" parent="Ecran/Tarot"]
+offset_left = 67.0
+offset_top = 113.0
+offset_right = 270.0
+offset_bottom = 438.0
+expand_mode = 1
+stretch_mode = 5
+rotation = -0.07
+pivot_offset = Vector2(98,153)
+mouse_filter = 2
+
+[node name="Sfat" type="Label" parent="Ecran/Tarot"]
+offset_left = 293.0
+offset_top = 310.0
+offset_right = 722.0
+offset_bottom = 413.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_styles/normal = SubResource("Tag")
+theme_override_font_sizes/font_size = 18
+mouse_filter = 2
+
+[node name="Evantai" type="Control" parent="Ecran/Tarot"]
+offset_top = 452.0
+offset_right = 1280.0
+offset_bottom = 716.0
+mouse_filter = 2
+
+[node name="Fila0" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Fila1" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Fila2" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Fila3" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Fila4" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Fila5" type="TextureButton" parent="Ecran/Tarot/Evantai"]
+offset_right = 159.0
+offset_bottom = 234.0
+pivot_offset = Vector2(79.5,234)
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Anuleaza" type="Button" parent="Ecran"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_right = 137.0
+offset_top = 28.0
+offset_bottom = 79.0
+text = "Renunță    ·    Esc"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Vin")
+
+[node name="Regulament" type="Label" parent="Ecran"]
+visible = false
+offset_left = 26.0
+offset_top = 112.0
+offset_right = 299.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1.0,0.795,0.48,1)
+theme_override_styles/normal = SubResource("Tag")
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Alegeri" type="Control" parent="Ecran"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="1" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "1"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="2" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "2"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="3" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "3"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="4" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "4"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="5" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "5"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="6" type="Button" parent="Ecran/Alegeri"]
+offset_right = 78.0
+offset_bottom = 41.0
+text = "6"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Cortina" type="ColorRect" parent="Ecran"]
+visible = false
+anchors_preset = 15
+anchor_bottom = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+color = Color(0.047,0.014,0.026,1)
+
+[node name="Inceput" type="Control" parent="Ecran"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Umbra" type="TextureRect" parent="Ecran/Inceput"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("carte")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Rama" type="TextureRect" parent="Ecran/Inceput"]
+visible = false
+offset_left = 51.0
+offset_top = 8.0
+offset_right = 541.0
+offset_bottom = 709.0
+texture = SubResource("Cadru")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Blazon" type="TextureRect" parent="Ecran/Inceput"]
+visible = false
+offset_left = 118.0
+offset_top = 87.0
+offset_right = 477.0
+offset_bottom = 219.0
+pivot_offset = Vector2(201,77)
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Loc" type="Label" parent="Ecran/Inceput"]
+visible = false
+offset_left = 79.0
+offset_top = 216.0
+offset_right = 514.0
+offset_bottom = 253.0
+theme_override_colors/font_color = Color(1,0.798,0.48,1)
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 15
+text = "◆   H A N U L    L U I    P U R C A R   ◆"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 293.0
+offset_right = 524.0
+offset_bottom = 331.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1,0.95,0.74,1)
+theme_override_styles/normal = SubResource("ruban")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Începe seara"
+
+[node name="Rapid" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 332.0
+offset_right = 524.0
+offset_bottom = 370.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "La masa de joc"
+
+[node name="Nou" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 371.0
+offset_right = 524.0
+offset_bottom = 409.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Joc nou"
+
+[node name="Salvari" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 410.0
+offset_right = 524.0
+offset_bottom = 448.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Salvări"
+
+[node name="Setari" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 449.0
+offset_right = 524.0
+offset_bottom = 487.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Setări"
+
+[node name="Extra" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 488.0
+offset_right = 524.0
+offset_bottom = 526.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Galerie și probe"
+
+[node name="Inchide" type="Button" parent="Ecran/Inceput"]
+offset_left = 202.0
+offset_top = 527.0
+offset_right = 524.0
+offset_bottom = 565.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.07,0.13,0.26,1)
+theme_override_styles/normal = SubResource("fila")
+theme_override_styles/hover = SubResource("ruban")
+theme_override_styles/pressed = SubResource("ruban")
+theme_override_styles/focus = SubResource("fila")
+theme_override_styles/disabled = SubResource("fila")
+text = "Ieși din joc"
+
+[node name="Urmarire" type="Button" parent="Ecran/Inceput"]
+visible = false
+offset_left = 125.0
+offset_top = 507.0
+offset_right = 464.0
+offset_bottom = 562.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_outline_color = Color(0.08,0.015,0.02,0.97)
+theme_override_constants/outline_size = 4
+theme_override_styles/normal = SubResource("ArtRapid")
+theme_override_styles/hover = SubResource("ArtRapid")
+theme_override_styles/pressed = SubResource("ArtRapid")
+theme_override_styles/focus = SubResource("ArtRapid")
+theme_override_styles/disabled = SubResource("ArtRapid")
+text = "Revăd urmărirea"
+
+[node name="Probe" type="Button" parent="Ecran/Inceput"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -281.0
+offset_right = -31.0
+offset_top = -81.0
+offset_bottom = -31.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Testează amețeala"
+
+[node name="Jos" type="Label" parent="Ecran/Inceput"]
+visible = false
+offset_left = 68.0
+offset_top = 251.0
+offset_right = 525.0
+offset_bottom = 275.0
+theme_override_colors/font_color = Color(0.957,0.787,0.599,0.9)
+theme_override_font_sizes/font_size = 12
+text = "Seara I"
+horizontal_alignment = 1
+[node name="Bani" type="Label" parent="Ecran"]
+visible = false
+z_index = 4
+offset_left = 278.0
+offset_top = 30.0
+offset_right = 400.0
+offset_bottom = 76.0
+theme_override_styles/normal = SubResource("Tag")
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+[node name="Tragere" type="TextureRect" parent="Ecran"]
+visible = false
+offset_right = 164.0
+offset_bottom = 256.0
+pivot_offset = Vector2(82,128)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Finaluri" type="Button" parent="Ecran/Inceput"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -281.0
+offset_right = -31.0
+offset_top = -135.0
+offset_bottom = -85.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Vezi finalurile    ·    F8"
+[node name="Taifas" type="Control" parent="Ecran"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Umbra" type="TextureRect" parent="Ecran/Taifas"]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -346.0
+mouse_filter = 2
+texture = SubResource("UmbraTaifas")
+expand_mode = 1
+
+[node name="Cine" type="Label" parent="Ecran/Taifas"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -255.0
+offset_bottom = -222.0
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_colors/font_color = Color(1,0.758,0.409,1)
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cuvinte" type="Label" parent="Ecran/Taifas"]
+anchor_left = 0.1
+anchor_top = 1.0
+anchor_right = 0.9
+anchor_bottom = 1.0
+offset_top = -217.0
+offset_bottom = -146.0
+theme_override_fonts/font = SubResource("Titlu")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1,0.946,0.821,1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Aleg" type="GridContainer" parent="Ecran/Taifas"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -522.0
+offset_right = 522.0
+offset_top = -132.0
+offset_bottom = -14.0
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 4
+
+[node name="R0" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="R1" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="R2" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="R3" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="R4" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="R5" type="Button" parent="Ecran/Taifas/Aleg"]
+layout_mode = 2
+custom_minimum_size = Vector2(510, 36)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2

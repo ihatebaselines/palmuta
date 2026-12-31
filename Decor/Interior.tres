@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Han/geam.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Decor/Zari.png" id="2"]
+[ext_resource type="Texture2D" path="res://Decor/Odai.png" id="3"]
+
+[resource]
+resource_name = "GeamInterior"
+shader = ExtResource("1")
+shader_parameter/valea = ExtResource("2")
+shader_parameter/odai = ExtResource("3")
+shader_parameter/outside = false

@@ -1,0 +1,380 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/06 · Masa de joc.res" id="1_nnvxq"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/07 · Ceașca 1.res" id="2_bw70j"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/07 · Ceașca 2.res" id="3_vfydy"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/07 · Ceașca 3.res" id="4_630um"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/08 · Cărți și fise.res" id="5_s0a5g"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/09 · Recuzită.res" id="6_why8s"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/ArgintViu.res" id="7_q8a7l"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Arhiva.res" id="8_i08qs"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Bai.res" id="9_cufha"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Baie.res" id="10_dtcjy"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Bolta.res" id="11_0wq5u"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/CapacTarot.res" id="12_23ach"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Case.res" id="13_jnr1r"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Cheia.res" id="14_6dq0t"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Codrul.res" id="15_fmga4"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Crama.res" id="16_r8syy"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Curtea.res" id="17_ux6bo"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Cămară.res" id="18_ycu7l"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dop.res" id="19_pnlhx"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Drumul.res" id="20_yfwnj"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus1.res" id="21_vh6c1"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus2.res" id="22_tgxnx"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus3.res" id="23_see2y"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus4.res" id="24_3wv00"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus5.res" id="25_sdt0r"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus6.res" id="26_swv3v"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus7.res" id="27_c6twd"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Dus8.res" id="28_5spfa"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Fierarie.res" id="29_tbty1"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Foisor.res" id="30_4vdv4"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Galerie.res" id="31_h4mlk"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Garduri.res" id="32_y8t0o"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Grajd.res" id="33_wmwai"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/GunoiNicu.res" id="34_uoire"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Intrare.res" id="35_ko0f8"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Lada.res" id="36_nodgb"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Martor.res" id="37_pgkes"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Minutar.res" id="38_mbwpc"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Nicovala.res" id="39_mx33n"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia1.res" id="40_qs2fs"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia2.res" id="41_15rwy"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia3.res" id="42_hel0s"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia4.res" id="43_00871"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia5.res" id="44_tp22g"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia6.res" id="45_jeiw8"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia7.res" id="46_gsrqv"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odaia8.res" id="47_61mj1"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Odoare.res" id="48_6xm5w"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Orar.res" id="49_1bnrr"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Pendul.res" id="50_netso"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Poarta.res" id="51_lw8w0"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Registru.res" id="52_xjh1l"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/RoataZavor.res" id="53_pwkml"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Secundar.res" id="54_5wovn"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/SocluInel.res" id="55_8dut1"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/SocluOchi.res" id="56_2reb5"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Spalator.res" id="57_xp18w"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Spatarie.res" id="58_mryww"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Teasc.res" id="59_tldal"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Tejghea.res" id="60_ext1h"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Temnita.res" id="61_0suu2"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Tezaur.res" id="62_o85or"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Ulita.res" id="63_2wrih"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa1.res" id="64_bmb42"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa3.res" id="65_56joj"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa4.res" id="66_pftwb"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa5.res" id="67_2w1e6"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa6.res" id="68_vgyvd"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa7.res" id="69_rijtx"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Usa8.res" id="70_rhngu"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/UsaDoi.res" id="71_8u3u5"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Vatra.res" id="72_jbkuk"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Zavor.res" id="73_wyckj"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Zestre.res" id="74_u6e5m"]
+[ext_resource type="ArrayMesh" path="res://Decor/Geometrie/Șură.res" id="75_e1sjg"]
+
+[node name="Hanul" type="Node3D" unique_id=1831113174]
+
+[node name="06 · Masa de joc" type="MeshInstance3D" parent="." unique_id=1045976263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39261562, 0.2435)
+mesh = ExtResource("1_nnvxq")
+
+[node name="07 · Ceașca 1" type="MeshInstance3D" parent="." unique_id=1812940393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.188, 0.798116, 0.092)
+mesh = ExtResource("2_bw70j")
+
+[node name="07 · Ceașca 2" type="MeshInstance3D" parent="." unique_id=1988968429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.798116, 0.058000002)
+mesh = ExtResource("3_vfydy")
+
+[node name="07 · Ceașca 3" type="MeshInstance3D" parent="." unique_id=61758755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.188, 0.798116, 0.092)
+mesh = ExtResource("4_630um")
+
+[node name="08 · Cărți și fise" type="MeshInstance3D" parent="." unique_id=2086700636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025796384, 0.82124996, 0.32319528)
+mesh = ExtResource("5_s0a5g")
+
+[node name="09 · Recuzită" type="MeshInstance3D" parent="." unique_id=635356408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044321656, 0.897415, -0.03658215)
+mesh = ExtResource("6_why8s")
+
+[node name="ArgintViu" type="MeshInstance3D" parent="." unique_id=518651098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4885, 1.976265, -6.375)
+mesh = ExtResource("7_q8a7l")
+
+[node name="Arhiva" type="MeshInstance3D" parent="." unique_id=1959663918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.326, 3.6, -17.853)
+mesh = ExtResource("8_i08qs")
+
+[node name="Bai" type="MeshInstance3D" parent="." unique_id=190536243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013500214, 5.17975, -15.94175)
+mesh = ExtResource("9_cufha")
+
+[node name="Baie" type="MeshInstance3D" parent="." unique_id=823301847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -3.2, 3.072)
+mesh = ExtResource("10_dtcjy")
+
+[node name="Bolta" type="MeshInstance3D" parent="." unique_id=968520506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -1.75525, 0.13149995)
+mesh = ExtResource("11_0wq5u")
+
+[node name="CapacTarot" type="MeshInstance3D" parent="." unique_id=1578306902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 1.215, -3.136)
+mesh = ExtResource("12_23ach")
+
+[node name="Case" type="MeshInstance3D" parent="." unique_id=319878458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48946762, 2.8545, 34.39147)
+mesh = ExtResource("13_jnr1r")
+
+[node name="Cheia" type="MeshInstance3D" parent="." unique_id=2055816213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 1.463, -1.891)
+mesh = ExtResource("14_6dq0t")
+
+[node name="Codrul" type="MeshInstance3D" parent="." unique_id=1787566160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040823936, 11.757938, 31.125866)
+mesh = ExtResource("15_fmga4")
+
+[node name="Crama" type="MeshInstance3D" parent="." unique_id=1164305187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5460005, -1.7470001, 10.702)
+mesh = ExtResource("16_r8syy")
+
+[node name="Curtea" type="MeshInstance3D" parent="." unique_id=916001713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4485, 5.941)
+mesh = ExtResource("17_ux6bo")
+
+[node name="Cămară" type="MeshInstance3D" parent="." unique_id=1265324078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005002022, 1.7655001, -3.8200002)
+mesh = ExtResource("18_ycu7l")
+
+[node name="Dop" type="MeshInstance3D" parent="." unique_id=892494146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.875, -3.2, 17.782)
+mesh = ExtResource("19_pnlhx")
+
+[node name="Drumul" type="MeshInstance3D" parent="." unique_id=2114312915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27085268, 1.3844851, 18.86525)
+mesh = ExtResource("20_yfwnj")
+
+[node name="Dus1" type="MeshInstance3D" parent="." unique_id=785344565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6905, 3.6, -14)
+mesh = ExtResource("21_vh6c1")
+
+[node name="Dus2" type="MeshInstance3D" parent="." unique_id=2013740428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6905, 3.6, -14)
+mesh = ExtResource("22_tgxnx")
+
+[node name="Dus3" type="MeshInstance3D" parent="." unique_id=1905386959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6905, 3.6, -14)
+mesh = ExtResource("23_see2y")
+
+[node name="Dus4" type="MeshInstance3D" parent="." unique_id=896343299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6905, 3.6, -14)
+mesh = ExtResource("24_3wv00")
+
+[node name="Dus5" type="MeshInstance3D" parent="." unique_id=1916717664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3095, 3.6, -14)
+mesh = ExtResource("25_sdt0r")
+
+[node name="Dus6" type="MeshInstance3D" parent="." unique_id=2138976820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3095, 3.6, -14)
+mesh = ExtResource("26_swv3v")
+
+[node name="Dus7" type="MeshInstance3D" parent="." unique_id=217533448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3095, 3.6, -14)
+mesh = ExtResource("27_c6twd")
+
+[node name="Dus8" type="MeshInstance3D" parent="." unique_id=769302639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3095, 3.6, -14)
+mesh = ExtResource("28_5spfa")
+
+[node name="Fierarie" type="MeshInstance3D" parent="." unique_id=837328121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.921, -1.56, 7.109)
+mesh = ExtResource("29_tbty1")
+
+[node name="Foisor" type="MeshInstance3D" parent="." unique_id=954244929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.658, 0.90564394)
+mesh = ExtResource("30_4vdv4")
+
+[node name="Galerie" type="MeshInstance3D" parent="." unique_id=1012193307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.227, -6.9245)
+mesh = ExtResource("31_h4mlk")
+
+[node name="Garduri" type="MeshInstance3D" parent="." unique_id=1754830631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5258789e-05, 0.54311335, 30.991465)
+mesh = ExtResource("32_y8t0o")
+
+[node name="Grajd" type="MeshInstance3D" parent="." unique_id=592379282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2697473, 1.7815, 5.916)
+mesh = ExtResource("33_wmwai")
+
+[node name="GunoiNicu" type="MeshInstance3D" parent="." unique_id=1373607185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.566, -3.198, -0.58)
+visible = false
+mesh = ExtResource("34_uoire")
+
+[node name="Intrare" type="MeshInstance3D" parent="." unique_id=403266602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6595, 0, 3.61)
+mesh = ExtResource("35_ko0f8")
+
+[node name="Lada" type="MeshInstance3D" parent="." unique_id=1243741087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 0.62, -2.896)
+mesh = ExtResource("36_nodgb")
+
+[node name="Martor" type="MeshInstance3D" parent="." unique_id=169628484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.22, 4.027, -0.84)
+mesh = ExtResource("37_pgkes")
+
+[node name="Minutar" type="MeshInstance3D" parent="." unique_id=1842986166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.725, -1.33, 7.109)
+mesh = ExtResource("38_mbwpc")
+
+[node name="Nicovala" type="MeshInstance3D" parent="." unique_id=297249533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.94, -2.379245, 13.22)
+mesh = ExtResource("39_mx33n")
+
+[node name="Odaia1" type="MeshInstance3D" parent="." unique_id=686614407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5165, 5.2165, -11.039215)
+mesh = ExtResource("40_qs2fs")
+
+[node name="Odaia2" type="MeshInstance3D" parent="." unique_id=271875190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7234855, 5.2165, -11.039215)
+mesh = ExtResource("41_15rwy")
+
+[node name="Odaia3" type="MeshInstance3D" parent="." unique_id=1160959008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.723485, 5.2165, -11.039215)
+mesh = ExtResource("42_hel0s")
+
+[node name="Odaia4" type="MeshInstance3D" parent="." unique_id=650440046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.723485, 5.2165, -11.039215)
+mesh = ExtResource("43_00871")
+
+[node name="Odaia5" type="MeshInstance3D" parent="." unique_id=1225651188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.276515, 5.2165, -11.039215)
+mesh = ExtResource("44_tp22g")
+
+[node name="Odaia6" type="MeshInstance3D" parent="." unique_id=190306295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.276515, 5.2165, -11.039215)
+mesh = ExtResource("45_jeiw8")
+
+[node name="Odaia7" type="MeshInstance3D" parent="." unique_id=44588191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.276515, 5.2165, -11.039215)
+mesh = ExtResource("46_gsrqv")
+
+[node name="Odaia8" type="MeshInstance3D" parent="." unique_id=227744321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.306515, 5.2165, -11.039215)
+mesh = ExtResource("47_61mj1")
+
+[node name="Odoare" type="MeshInstance3D" parent="." unique_id=101185538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3515, 1.3309999, -0.1481595)
+mesh = ExtResource("48_6xm5w")
+
+[node name="Orar" type="MeshInstance3D" parent="." unique_id=830530594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.737, -1.33, 7.109)
+mesh = ExtResource("49_1bnrr")
+
+[node name="Pendul" type="MeshInstance3D" parent="." unique_id=1351483968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.77, -1.54, 7.109)
+mesh = ExtResource("50_netso")
+
+[node name="Poarta" type="MeshInstance3D" parent="." unique_id=1356897218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.199, 0, 8.28)
+mesh = ExtResource("51_lw8w0")
+
+[node name="Registru" type="MeshInstance3D" parent="." unique_id=1955405683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 4.9775, -19.729)
+mesh = ExtResource("52_xjh1l")
+
+[node name="RoataZavor" type="MeshInstance3D" parent="." unique_id=1926735704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -1.991, 17.44)
+mesh = ExtResource("53_pwkml")
+
+[node name="Secundar" type="MeshInstance3D" parent="." unique_id=1468721323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.713, -1.33, 7.109)
+mesh = ExtResource("54_5wovn")
+
+[node name="SocluInel" type="MeshInstance3D" parent="." unique_id=635546615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.135, 4.3459997, -13.417)
+mesh = ExtResource("55_8dut1")
+
+[node name="SocluOchi" type="MeshInstance3D" parent="." unique_id=635052808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.474, -2.4980001, 8.818)
+mesh = ExtResource("56_2reb5")
+
+[node name="Spalator" type="MeshInstance3D" parent="." unique_id=1371934811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9295, -1.7449999, 2.458)
+mesh = ExtResource("57_xp18w")
+
+[node name="Spatarie" type="MeshInstance3D" parent="." unique_id=1658520547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85625, -0.93700004)
+mesh = ExtResource("58_mryww")
+
+[node name="Teasc" type="MeshInstance3D" parent="." unique_id=763806030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8032503, -1.8309063, 10.694)
+mesh = ExtResource("59_tldal")
+
+[node name="Tejghea" type="MeshInstance3D" parent="." unique_id=1761240071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1355, 1.8912256, -2.3822498)
+mesh = ExtResource("60_ext1h")
+
+[node name="Temnita" type="MeshInstance3D" parent="." unique_id=61581210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.834, 5.13575, -1.8213001)
+mesh = ExtResource("61_0suu2")
+
+[node name="Tezaur" type="MeshInstance3D" parent="." unique_id=1047975733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -1.8225, 19.85425)
+mesh = ExtResource("62_o85or")
+
+[node name="Ulita" type="MeshInstance3D" parent="." unique_id=1504855500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034476653, 32)
+mesh = ExtResource("63_2wrih")
+
+[node name="Usa1" type="MeshInstance3D" parent="." unique_id=1839479228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1405, 3.6, -8.4)
+mesh = ExtResource("64_bmb42")
+
+[node name="Usa3" type="MeshInstance3D" parent="." unique_id=1253009598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1405, 3.6, -8.4)
+mesh = ExtResource("65_56joj")
+
+[node name="Usa4" type="MeshInstance3D" parent="." unique_id=1070429786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1405, 3.6, -8.4)
+mesh = ExtResource("66_pftwb")
+
+[node name="Usa5" type="MeshInstance3D" parent="." unique_id=1830833403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8595, 3.6, -8.4)
+mesh = ExtResource("67_2w1e6")
+
+[node name="Usa6" type="MeshInstance3D" parent="." unique_id=2051511612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8595, 3.6, -8.4)
+mesh = ExtResource("68_vgyvd")
+
+[node name="Usa7" type="MeshInstance3D" parent="." unique_id=1525419386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8595, 3.6, -8.4)
+mesh = ExtResource("69_rijtx")
+
+[node name="Usa8" type="MeshInstance3D" parent="." unique_id=305075612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8595, 3.6, -8.4)
+mesh = ExtResource("70_rhngu")
+
+[node name="UsaDoi" type="MeshInstance3D" parent="." unique_id=43037357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1405, 3.6, -8.4)
+mesh = ExtResource("71_8u3u5")
+
+[node name="Vatra" type="MeshInstance3D" parent="." unique_id=2079964448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.407, 1.66725, -2.94575)
+mesh = ExtResource("72_jbkuk")
+
+[node name="Zavor" type="MeshInstance3D" parent="." unique_id=230379194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.6, -0.206)
+mesh = ExtResource("73_wyckj")
+
+[node name="Zestre" type="MeshInstance3D" parent="." unique_id=330553840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.373, -11.3675)
+mesh = ExtResource("74_u6e5m")
+
+[node name="Șură" type="MeshInstance3D" parent="." unique_id=664288442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.485, 1.766, 5.9424996)
+mesh = ExtResource("75_e1sjg")

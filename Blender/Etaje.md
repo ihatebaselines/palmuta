@@ -1,0 +1,5 @@
+# Drumul, scările și primele două camere
+
+Hanul se extinde la vest. Două scări de 20 de trepte pe 5,60 m, cu diferențe de nivel de 3,60 m respectiv 3,20 m, duc la un coridor cu felinare și la beci. Tablouri în ramă, aur, pâini și potirul la etaj în prima cameră. Casete de bani, cântar și punga negustorului în următoarea. Muchii lustruite, tencuială pătată, țesături, tehnici de lemn din [ghidul Muzeului ASTRA](https://muzeulastra.ro/wp-content/uploads/2024/05/ghid-Muzeul-ASTRA.pdf#page=36) și [circulația în niveluri](https://book.leveldesignbook.com/process/blockout/metrics). Planul strânge locurile de dialog în jurul mesei de joc.
+
+Secvența de început folosește un drum drept spre han, o cruce, garduri de uluci, un car și o fântână. Reperele se citesc în siluetă, în lumina lunii, de la înălțimea ochilor. Modelele se exportă pe zone în același sistem de coordonate. Propunere de buget suplimentar de 300.000 de triunghiuri, forme repetate grupate, ornamente din cărțile deja desenate.

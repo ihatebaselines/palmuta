@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://Distributie/Taraf.png" id="1"]
+[sub_resource type="AtlasTexture" id="p0"]
+atlas = ExtResource("1")
+region = Rect2(156,0,263,504)
+margin = Rect2(243,50,397,96)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="p1"]
+atlas = ExtResource("1")
+region = Rect2(625,0,301,505)
+margin = Rect2(214,49,359,95)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="p2"]
+atlas = ExtResource("1")
+region = Rect2(1138,6,314,498)
+margin = Rect2(228,56,346,102)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="p3"]
+atlas = ExtResource("1")
+region = Rect2(102,514,289,510)
+margin = Rect2(184,44,371,90)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="p4"]
+atlas = ExtResource("1")
+region = Rect2(592,515,331,509)
+margin = Rect2(175,45,329,91)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="p5"]
+atlas = ExtResource("1")
+region = Rect2(1081,522,384,502)
+margin = Rect2(170,52,276,98)
+filter_clip = true
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("p0")}, {"duration": 1.0, "texture": SubResource("p1")}, {"duration": 1.0, "texture": SubResource("p2")}, {"duration": 1.0, "texture": SubResource("p1")}], "loop": true, "name": &"vioara", "speed": 7.0},{"frames": [{"duration": 1.0, "texture": SubResource("p3")}, {"duration": 1.0, "texture": SubResource("p4")}, {"duration": 1.0, "texture": SubResource("p5")}, {"duration": 1.0, "texture": SubResource("p4")}], "loop": true, "name": &"acordeon", "speed": 4.0}]

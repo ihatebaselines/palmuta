@@ -1,0 +1,21 @@
+# Sticlele din han
+
+Concept generat cu ImageGen. Referințele au fost Tarot/mostenire.png și Atelier/Mostenire/malibu.jpg.
+
+## Prompt
+
+Create a single beautiful landscape 3D game prop concept sheet for the Romanian folk-mystery game Pălmuța. Adapt the supplied 4 by 2 illustrated tarot sheet into a physical set of EIGHT collectible drink bottles, ONE per corresponding illustration. Keep the exact card ordering and symbols. Use the other reference, the inn screenshot, for material and mood only. Completely redesign the old simple bottle. This is a polished, in-world frontal still life of a carved Romanian inn's wooden liquor cabinet. Two horizontal long wooden shelves stacked, four bottles on each, perfectly spaced, each visually isolated against warm dark desaturated teal timber. No vertical divisions. Slim low contrast Romanian folk diamond inlay on the dark shelf lips. Warm amber lamplight skims the glass from the left with silver edge highlights on the right, deep contact shadows, background falls into soft focus. Straight-on hero product view. Crisp, believable high end stylized 3D game render, tactile handblown colored glass, thick bases, actual liquid with meniscus and internal caustics, painted ceramic, wax, scratched brass. Readable silhouettes and large bold applied emblems in the same etched woodcut colors as the reference. Restrained real-world proportions, artisan liquor bottles with functional necks. Let the physical design carry the story, no rectangular pictures pasted on bottles. Large, thick, visually distinct forms. Include all corks, tops, feet and one caption per bottle. The two rows should fill the image with very little dead space. Aspect 3:2 landscape.
+
+TOP ROW, left to right:
+1. "Paper Whiskey" — broad rectangular amber whisky decanter, softened bevels, thick golden base, square dark wood stopper. A folded real cream parchment sash with neat red and black floral cross stitch wraps diagonally and is fastened by a large vermilion red wax rosette seal, small gold feather tucked beneath.
+2. "Amaretto" — dark midnight blue round flattened flask, short neck, polished silver cap, a silver white wolf howling at a full pearl moon above a fine pine treeline, raised silver relief across the face. 
+3. "Jäger cu Fanta" — angular, flat hunter-green glass bottle, bold tangerine orange lacquer collar, antlered stag head emblem cast in copper above a small forged anvil and orange sun disk framed by fiery antlers. No commercial logos.
+4. "Tokaji Aszú" — slender long-necked, high-shouldered clear pale olive wine bottle filled with luminous honey-gold liquid, burgundy dipped wax on cork, raised brass vine curling from shoulder to a cluster of jewel-purple grapes with two green leaves.
+
+BOTTOM ROW, left to right:
+5. "SpecialBora" — extraordinary asymmetrical amethyst glass decanter with a sweeping single handle on its right, violet liquid with one subtly glowing lilac vortex within, elegant golden filigree at the foot and shoulders, a faceted violet crystal stopper. Make this the rarest artifact.
+6. "Malibu" — squat pearl-white glazed ceramic rum jug with one small loop at the neck and warm straw-wrapped cork. A striking coral-orange sunset disk and two dark palm silhouettes painted directly onto the white ceramic. Fine scalloped gold rim.
+7. "Sake" — elegant ivory porcelain tokkuri with a gently pinched waist, small flared lip, tiny red silk neck tie and a stopper. Painted cobalt mountain landscape with a single branch of pink cherry blossoms winding up the side, small red rising sun. 
+8. "Absintul Temniței" — mysterious tall heavy emerald glass prison apothecary bottle with gothic shoulders, blackened iron stopper and iron ribbed cage around the lower body, vivid green liquid backlit, a single large antique brass skeleton key dangling on a broken chain down the front.
+
+Typography: Put each of those 8 exact drink names only ONCE in warm ivory legible serif lettering centered on the wood shelf edge directly below the corresponding bottle. Spell the diacritics correctly. No other text, no heading, no numbers, no UI, no tarot cards, no extra objects, no people. Emphasize functional collectible props and distinct materials with an art-directed warm and cool palette, no generic fantasy clutter.

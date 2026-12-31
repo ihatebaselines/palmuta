@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://Purcar/Miscari.tres" id="1"]
+
+[node name="Purcar" type="AnimatedSprite2D"]
+position = Vector2(640, 360)
+sprite_frames = ExtResource("1")
+animation = &"demonstratie"
+autoplay = "demonstratie"

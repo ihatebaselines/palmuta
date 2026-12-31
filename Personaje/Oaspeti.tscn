@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c28oi6hppao0k"]
+
+[ext_resource type="SpriteFrames" path="res://Distributie/Purcar.tres" id="1"]
+[ext_resource type="SpriteFrames" path="res://Distributie/Nicu.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://Distributie/Robi.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://Distributie/Petrut.tres" id="4"]
+
+[ext_resource type="SpriteFrames" path="res://Distributie/Bora.tres" id="boss"]
+
+[node name="Oaspeti" type="Node3D" unique_id=959755257]
+
+[node name="Ancuta" type="AnimatedSprite3D" parent="." unique_id=196896014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.709, 1.409, -2.617)
+pixel_size = 0.00176
+billboard = 2
+alpha_cut = 2
+sprite_frames = ExtResource("1")
+animation = &"asteptare"
+autoplay = "asteptare"
+
+[node name="Ion" type="AnimatedSprite3D" parent="." unique_id=1737239806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.41, 1.169, 0.82)
+pixel_size = 0.00176
+billboard = 2
+alpha_cut = 2
+sprite_frames = ExtResource("2")
+animation = &"asteptare"
+autoplay = "asteptare"
+
+[node name="Vasile" type="AnimatedSprite3D" parent="." unique_id=1471528970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.493, 1.199, 0.38)
+pixel_size = 0.00176
+billboard = 2
+alpha_cut = 2
+sprite_frames = ExtResource("3")
+animation = &"asteptare"
+autoplay = "asteptare"
+
+[node name="Petrut" type="AnimatedSprite3D" parent="." unique_id=1750226272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.184, 4.882, -0.83)
+modulate = Color(0.53, 0.77, 0.94, 1)
+pixel_size = 0.002
+billboard = 2
+alpha_cut = 2
+sprite_frames = ExtResource("4")
+animation = &"asteptare"
+autoplay = "asteptare"
+
+[node name="Bora" type="AnimatedSprite3D" parent="."]
+position = Vector3(6.14,1.19,-1.019)
+pixel_size = 0.00189
+billboard = 2
+alpha_cut = 2
+sprite_frames = ExtResource("boss")
+animation = &"asteptare"
+autoplay = "asteptare"

@@ -116,6 +116,7 @@ func go():
 	h.data.day=5
 	h.data.rest=false
 	h.data.bilet=true
+	h.data.caiac=true
 	h.data.mocan=true
 	h.data.somes=true
 	h.data.chess=[0]

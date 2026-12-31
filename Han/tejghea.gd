@@ -3,6 +3,8 @@ const Lab=preload("res://Han/C1/goana.gd")
 const Woods=preload("res://Han/Codru/poteca.gd")
 const LAB_CHANCE=.15
 const FOREST=5
+const RIVER=6
+const Regatta=preload("res://Han/Somes/cursa.gd")
 var chance=RandomNumberGenerator.new()
 const CREAM=Color("14264c")
 const HONEY=Color("812119")
@@ -630,7 +632,7 @@ func preview_fence():
 	h.sprint.rehearse()
 
 func play_dream(id):
-	if world or id not in [2,3,4,FOREST]:return
+	if world or id not in [2,3,4,FOREST,RIVER]:return
 	service.hide()
 	if not preview:h.reset_host()
 	clear_hud()
@@ -647,6 +649,7 @@ func play_dream(id):
 	add_child(screen)
 	screen.audio_listener_enable_3d=id==FOREST
 	if id==FOREST:world=Woods.new()
+	elif id==RIVER:world=Regatta.new()
 	else:world=Lab.new()
 	screen.add_child(world)
 	world.start(id,h)
@@ -664,7 +667,7 @@ func play_dream(id):
 		hum.stream=preload("res://Sunete/Neon.ogg")
 		hum.volume_db=2.
 		hum.play()
-	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if id==RIVER else Input.MOUSE_MODE_CAPTURED
 	h.cue("Taina",-4.,.68)
 
 func update_screen():
@@ -677,11 +680,28 @@ func update_screen():
 func _exit_tree():
 	if world and is_instance_valid(h) and h.is_inside_tree():h.get_viewport().disable_3d=inn_disabled
 
+# Record the finish immediately, even if the player closes the game on the result.
+func finish_regatta():
+	if preview or dream_id!=RIVER or not world or not world.completed:return
+	if not h.in_campaign():return
+	# As in the forest, return the borrowed key so the player can visit the
+	# cell now and still take Ian's route later. Never grant his bottle.
+	if not h.data.caiac or h.locked_inside():
+		h.data.caiac=true
+		if h.locked_inside():
+			h.data.vow=0
+			h.data.bronze=true
+			h.sync_oath()
+		h.sync_prison()
+		h.commit()
+
 func wake():
 	if not world:return
 	var fought=world.fight_over()
 	var forest=dream_id==FOREST
 	var rescued=forest and world.won
+	var river=dream_id==RIVER
+	var completed=river and world.completed
 	var fee=world.loss_cost()
 	hum.stop()
 	if forest_lens:
@@ -693,8 +713,15 @@ func wake():
 	screen=null
 	h.cue("LaMasa",-4.,1.24)
 	eye=1.06
-	if preview and (not fought or forest):
+	if preview and (not fought or forest or river):
 		test_menu()
+		return
+	if river:
+		if completed and not h.freed():h.travel_to(Vector3(-11.12,3.6,-.69),PI/2-.067,-.04)
+		elif h.locked_inside():h.back_in_room()
+		else:h.travel_to(Vector3(0,0,7.02),PI,-.08)
+		if completed:
+			h.say(h.binds.local("Mocan · Camera 8     ◆     Petruț · "+("Crama" if h.freed() else "Temnița de la etaj"),"Mocan · Room 8     ◆     Petruț · "+("Cellar" if h.freed() else "Upstairs cell")),6.)
 		return
 	if forest:
 		var from_gate=h.forest_detour()
@@ -747,7 +774,7 @@ func handle(e):
 			return
 	if e.is_action_pressed("ui_cancel"):
 		if world and world.fight_over():return
-		if world and preview:wake()
+		if world and preview and (dream_id!=RIVER or world.state in ["stand","result"]):wake()
 		elif h.mode in ["bar","vise"]:back()
 		elif world:world.pause()
 		return
@@ -783,6 +810,7 @@ func handle(e):
 		elif k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5]:
 			if test_page==TestPage.DAYS:try_day(k-KEY_1)
 			elif k==KEY_4:preview_fence()
+			elif k==KEY_5:play_dream(RIVER)
 			elif k<=KEY_3:play_dream(2+k-KEY_1)
 		return
 	if k>=KEY_1 and k<=KEY_7:pick((23 if section==3 else section*7)+k-KEY_1)
@@ -902,8 +930,8 @@ func _draw():
 			for i in 2:
 				button(Rect2(464+180*i,418,172,43),ENDING_LABELS[4+i],try_ending.bind(4+i),true)
 		elif test_page==TestPage.LAB:
-			for i in 4:
-				button(Rect2(450,193+66*i,380,54),["1   ·   Sala C1 și duelul","2   ·   Purcar contra lui Matei","3   ·   Cursa lui Purcar","4   ·   Ian și gardul rupt"][i],preview_fence if i==3 else play_dream.bind(2+i),i==0)
+			for i in 5:
+				button(Rect2(450,186+55*i,380,49),["1   ·   Sala C1 și duelul","2   ·   Purcar contra lui Matei","3   ·   Cursa lui Purcar","4   ·   Ian și gardul rupt","5   ·   Someș Kayak Racing"][i],preview_fence if i==3 else play_dream.bind(2+i),i==0)
 		else:
 			for day in h.ORDER.size():
 				var slot=h.ORDER[day]

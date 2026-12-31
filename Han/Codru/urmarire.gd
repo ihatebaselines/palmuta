@@ -28,7 +28,8 @@ func stalker():
 	claw.alpha_cut=SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 	claw.pixel_size=2.64/claw.texture.get_height()
 	claw.position.y=1.3
-	claw.modulate=Color("acc6cb")
+	# Before the river incident, only an anonymous silhouette haunts the woods.
+	claw.modulate=Color("acc6cb") if h.data.caiac else Color("101a26")
 	var contact=material("031223")
 	contact.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	contact.albedo_color=Color("02071390")
@@ -52,7 +53,7 @@ func start_fall():
 	final_clock=0.
 	plunge=Vector3(3.35,1.08,-1.69)
 	claw.frame=2
-	claw.modulate=Color.WHITE
+	if h.data.caiac:claw.modulate=Color.WHITE
 	stalking.light_energy=0.
 
 func splash_water():
@@ -99,7 +100,7 @@ func hunt(dt,_friend):
 		hunter.position=at(CROSSING+.49,entry-.87)
 		hunter.show()
 		claw.flip_h=false
-		claw.modulate=Color("cadcde")
+		if h.data.caiac:claw.modulate=Color("cadcde")
 		seen_until=INF
 	var d=-hunter.position.z
 	if final_phase==1:

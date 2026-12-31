@@ -140,6 +140,8 @@ func play():
 	if not await duel(4):
 		check(false,"Purcar")
 		return
+	h.data.caiac=true
+	h.sync_prison()
 	h.prison()
 	h.turn_key()
 	await create_timer(3.).timeout

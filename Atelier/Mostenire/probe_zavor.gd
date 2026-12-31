@@ -149,6 +149,8 @@ func go():
 	h.resolve_stats(true)
 	h.set_arena(false)
 	check(h.can_key() and not h.freed() and not h.Route.available(h.data,5,4),"key granted on host win")
+	h.data.caiac=true
+	h.sync_prison()
 	h.prison()
 	check(not h.buttons[0].disabled,"door available")
 	h.turn_key()

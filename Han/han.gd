@@ -72,7 +72,7 @@ var pact=-1
 const Route=preload("res://Han/drumul.gd")
 const L=preload("res://Han/legende.gd")
 const Bank=preload("res://Han/venit.gd")
-const NEW={"tutorial":false,"paths":{},"played":[],"purse":{},"relief_ml":0,"totals":History.EMPTY,"ng_plus":false,"found_cards":[],"badges":[],"unlit":[],"rivals":{},"friendship":{},"ian":false,"soup":false,"curse":false,"mocan":false,"somes":false,"mix_version":2,"shot_heat":0,"aromas":[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.],"route_version":Route.VERSION,"bilet":false,"memories":[],"pages":[],"elo":1200,"chess":[],"rest":false,"alcohol":0,"night_cap":80,"special_run":false,"shots":0,"bronze":false,"vow":0,"paintings":{},"hard":false,"day":0,"level":1,"xp":0,"bonus_levels":0,"coins":52,"streak":0,"losses":0,"sins":[],"unlocked":[0,1,11],"stories":[],"keys":[],"ending":[],"drink":0,"slots":2,"chats":{},"previous_topic":-1,"sin_levels":{},"card_levels":{},"bonus":false,"lost":false,"seen":false,"told":false,"wins":0,"evidence":false}
+const NEW={"tutorial":false,"paths":{},"played":[],"purse":{},"relief_ml":0,"totals":History.EMPTY,"ng_plus":false,"found_cards":[],"badges":[],"unlit":[],"rivals":{},"friendship":{},"ian":false,"soup":false,"curse":false,"caiac":false,"mocan":false,"somes":false,"mix_version":2,"shot_heat":0,"aromas":[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.],"route_version":Route.VERSION,"bilet":false,"memories":[],"pages":[],"elo":1200,"chess":[],"rest":false,"alcohol":0,"night_cap":80,"special_run":false,"shots":0,"bronze":false,"vow":0,"paintings":{},"hard":false,"day":0,"level":1,"xp":0,"bonus_levels":0,"coins":52,"streak":0,"losses":0,"sins":[],"unlocked":[0,1,11],"stories":[],"keys":[],"ending":[],"drink":0,"slots":2,"chats":{},"previous_topic":-1,"sin_levels":{},"card_levels":{},"bonus":false,"lost":false,"seen":false,"told":false,"wins":0,"evidence":false}
 var data=NEW.duplicate(true)
 var target=""
 var person=""
@@ -204,6 +204,9 @@ func read_save():
 			if not c.has_section_key("han",k):continue
 			var v=c.get_value("han",k)
 			if typeof(v)==typeof(data[k]):data[k]=v
+	# Respect a door already opened or a prisoner already freed in an older save.
+	if not c.has_section_key("han","caiac"):
+		data.caiac="Petruț_liber" in data.keys or "opened_Zavor" in data.keys
 	data.level=clampi(data.level,1,20)
 	# Pre-balance saves have level rewards but no separate bonus-level count.
 	data.bonus_levels=maxi(data.bonus_levels,data.level-1-mini(data.wins,data.streak))
@@ -889,7 +892,7 @@ func _process(dt):
 		bathroom_notice=true
 		say(binds.local("Am băut cam mult… Toaleta e în beci, lângă cadă.","I drank too much… The toilet is in the cellar, by the bathtub."),5.)
 	if mode in ["pour","aim"]:place_cup_labels(dt)
-	if mode=="walk" and target=="Zavor" and t>knocks:
+	if mode=="walk" and data.caiac and target=="Zavor" and t>knocks:
 		knocks=t+6.6
 		sound("pas",1)
 		$Vizeta.light_energy=1.3
@@ -946,7 +949,7 @@ func focus_world():
 		if k.begins_with("Salt") and (player.position.z> -14.21 or absf(player.position.x-(-10.5+3*(int(k.substr(4))-1)))>=1.5):continue
 		if k=="GeamBaie" and player.position.z>1.3:continue
 		if k=="Toaleta" and (player.position.z>1.32 or player.position.x> -12. or data.lost):continue
-		if k=="Martor" and (not doors.Zavor or freed()):continue
+		if k=="Martor" and (not data.caiac or not doors.Zavor or freed()):continue
 		if k=="Liber" and not freed():continue
 		if k in ["Dop","Arhiva"] and doors[k]:continue
 		if k=="Carte" and not doors.Arhiva:continue
@@ -1201,6 +1204,9 @@ func conversation(k):
 
 var walk_return=Transform3D.IDENTITY
 func visit(k):
+	if k in ["Zavor","Martor","Liber"] and not data.caiac:
+		empty_cell()
+		return
 	if k=="Toaleta":
 		if needs_bathroom():take_break(false)
 		else:say(binds.local("Deocamdată n-am nevoie.","No need right now."),2.)
@@ -1210,7 +1216,7 @@ func visit(k):
 		clarity_page(k)
 		return
 	if k=="Mocan":
-		if not data.mocan or data.lost:return
+		if not (data.mocan or data.caiac) or data.lost:return
 		person=k
 		conversation(k)
 		var remark=arrival_line(10)
@@ -1219,7 +1225,12 @@ func visit(k):
 		gesture(aftermath.mocan,"vorba")
 		if not remark.is_empty():voice(10)
 		var invite="Iarăși tu? Pune cărțile pe masă." if data.somes else "Ai luat și sticla, și cartea. Hai să vedem dacă iei și titlul de Stăpân al Someșului."
-		panel("Mocan",remark+"\n"+invite if not remark.is_empty() else invite,[["Jucăm Pălmuța",challenge_secret.bind(7)],["Mai târziu",leave]],"CAMERA 8   ◆   "+("STĂPÂNUL SOMEȘULUI" if data.somes else "SOMEȘ VOTKA"),R.art(22))
+		var actions=[]
+		if data.mocan:actions.append(["Jucăm Pălmuța",challenge_secret.bind(7)])
+		else:invite=binds.local("Ai auzit ce-a rămas sub pod? Adu-l pe Cipri prin pădure. După aia jucăm.","Hear what stayed under the bridge? Get Cipri through the woods. Then we play.")
+		if data.caiac:actions.append([binds.local("Urmele de pe obraz","The marks on your cheek"),river_memory])
+		actions.append(["Mai târziu",leave])
+		panel("Mocan",remark+"\n"+invite if not remark.is_empty() else invite,actions,"CAMERA 8   ◆   "+("STĂPÂNUL SOMEȘULUI" if data.somes else "SOMEȘ"),cast_art[7].get_frame_texture("asteptare",0))
 		return
 	if k=="Cipri":
 		person=k
@@ -1279,7 +1290,7 @@ func visit(k):
 	if k in ["Purcar","Ancuta","Vasile","Ion","Bora","Taraf","Liber","Martor","Zavor","Rezerva","Lada"]:conversation(k)
 	person=k
 	if k in ["Stairs","Down"]:
-		say("Urcă pe scări. La stânga, covorul duce la Petruț." if k=="Stairs" else "Coboară. Dacă auzi apă, ești aproape.",3)
+		say("Urcă pe scări. La stânga, covorul duce la temniță." if k=="Stairs" else "Coboară. Dacă auzi apă, ești aproape.",3)
 		return
 	if k in ["Ancuta","Vasile","Ion","Bora"]:gesture($Oaspeti.get_node(k))
 	if k=="Zavor":data.told=true
@@ -1534,7 +1545,7 @@ func freed():
 	return Route.freed(data,ORDER.size())
 
 func turn_key():
-	if not can_key():return
+	if not data.caiac or not can_key():return
 	if lighting.quality>=2 and motion==0:
 		mode="transition"
 		dialog.hide()
@@ -1565,13 +1576,28 @@ func turn_key():
 	unlock("Zavor")
 
 func unlock(k):
-	if k=="Zavor" and not can_key():return
+	if k=="Zavor" and (not data.caiac or not can_key()):return
 	door(k,true)
 	if not data.keys.has("opened_"+k):data.keys.append("opened_"+k)
 	leave()
 	commit()
 
+func empty_cell():
+	person=""
+	panel(binds.local("Temnița goală","The empty cell"),binds.local("Pe un cui atârnă un număr de concurs. Pe dos scrie: «Someș Kayak Racing. Al doilea gard cu panglici albastre, pe stânga, după geam.»","A race bib hangs from a nail. On the back: “Someș Kayak Racing. Out the window, second blue ribbons on the left.”"),[["Înapoi",leave]],"SOMEȘ KAYAK RACING","res://Han/Cheie.png")
+
+func river_memory():
+	gesture(aftermath.mocan,"vorba")
+	panel("Mocan",binds.local("Pe fundul apei, peștișorul de la gât a deschis gura. «Îți dau suflarea mea dacă-mi dai umbra ta.» Acum urmele de pe obraz sunt branhii. Iar prin pădure aleargă ceva cu mersul meu.","On the riverbed my silver fish opened its mouth. ‘My breath for your shadow.’ These marks are gills. And something walks the woods with my stride."),[["Înapoi",visit.bind("Mocan")]],"CAMERA 8",cast_art[7].get_frame_texture("vorba",1))
+
+func river_confession():
+	gesture(captive,"vorba")
+	panel("Petruț",binds.local("Mi-a zis că n-o să-l întrec niciodată. I-am dat cu pagaia. Când am văzut caiacul gol, am vâslit înapoi până mi-au dat palmele sânge. Dimineața i-am cerut lui Purcar să mă încuie.","He said I’d never beat him. I hit him with my paddle. I rowed back until my hands bled. At dawn I asked Purcar to lock me in."),[["Înapoi",prison]],"SOMEȘ KAYAK RACING",cast_art[5].get_frame_texture("vorba",1))
+
 func prison():
+	if not data.caiac:
+		empty_cell()
+		return
 	if doors.Zavor and can_key():
 		gesture(captive,"cheie")
 		panel("Petruț","Ține cheia sus, să o văd. A mea încuie, a ta deschide. Dacă le întoarcem deodată, îl auzim pe Bora pentru prima oară cum tace.",[["Îi întind cheia",free_petrut],["Las cheia în buzunar",leave]],"DINCOLO DE UȘĂ","res://Han/Cheie.png")
@@ -1579,16 +1605,23 @@ func prison():
 	var has_key=can_key()
 	var line="„Purcar poartă cheia la gât. Bate-i pe cei cinci, pe Mocan și pe Răzvan. Apoi provoacă-l la bar.”"
 	if has_key:line="Cheia cu ochi de la Purcar se potrivește în zăvor. Dinăuntru se aude o bătaie scurtă."
-	panel("Necunoscutul",line,[["Descui ușa",turn_key,not has_key],["Mă îndepărtez",leave]],"DIN SPATELE GRATIILOR","res://Han/Cheie.png")
+	panel("Petruț",line,[["Descui ușa",turn_key,not has_key],[binds.local("Ce s-a întâmplat pe Someș?","What happened on the Someș?"),river_confession],["Mă îndepărtez",leave]],"DIN SPATELE GRATIILOR","res://Han/Cheie.png")
 	sound("pas",2)
 
 func route_hint():
 	if Route.board(data,ORDER.size(),Route.BANK):return "Petruț ți-a lăsat un bilet. Autobuzul te așteaptă dincolo de poartă."
 	if freed():return "Petruț te așteaptă la o Pălmuță în cramă, lângă raftul cu sticle rare."
+	if can_key() and not data.caiac:
+		if 20 in data.unlocked:return binds.local("Temnița e goală. Înscrie-te la cursa de pe Someș, la poartă.","The cell is empty. Sign up for the Someș race at the gate.")
+		return binds.local("Temnița e goală. Caută al doilea gard cu panglici albastre pe drumul lui Ian.","The cell is empty. Find the second blue ribbons on Ian’s road.")
 	if can_key():return "Cu cheia de la Purcar poți deschide gratiile de la etaj, în dreptul camerei 1."
 	if data.bilet:return "Ai biletul. Poți pleca pe poartă sau poți reveni la bar pentru provocarea lui Purcar."
 	if Route.collected(data,ORDER.size()):return "I-ai bătut pe toți cinci. Du-i lui Purcar 100 de lei la bar pentru biletul de autobuz."
 	return "Datorii recuperate   ·   %d / 5\nMatei, Robi, Nicu, Cipri, Bora. Câte un duel pe zi. După Bora, du-i lui Purcar 100 de lei la bar."%data.day
+
+func river_return():
+	bar.preview=false
+	bar.play_dream(bar.RIVER)
 
 func exit_story():
 	var opts=[]
@@ -1601,6 +1634,8 @@ func exit_story():
 		if data.pages.size()>=3:opts.append(["Deschid livada",end_story.bind(9)])
 	elif in_campaign():
 		opts.append(["Plec fără bilet",end_story.bind(3)])
+	if in_campaign() and 20 in data.unlocked and not data.lost:
+		opts.append(["Someș Kayak Racing",river_return])
 	opts.append(["Rămân în han",leave])
 	panel("Drumul spre casă",route_hint(),opts,"POARTA HANULUI")
 
@@ -2171,7 +2206,7 @@ func host_debt():
 		var missing=[]
 		if not data.somes:
 			if forest_detour():missing.append(binds.local("Mocan (caută-l pe Cipri în pădure, pe la poartă)","Mocan (go through the gate and find Cipri in the woods)"))
-			elif not data.mocan:missing.append(binds.local("Mocan (sari gardul albastru în fuga de la geam)","Mocan (jump the blue fence during the car chase)"))
+			elif not data.mocan:missing.append(binds.local("Mocan (sari primul gard albastru în fuga de la geam)","Mocan (jump the first blue fence during the car chase)"))
 			else:missing.append(binds.local("Mocan la Pălmuța (camera 8)","Mocan at Pălmuța (room 8)"))
 		if data.chess.is_empty():missing.append(binds.local("Răzvan la șah (parter)","Răzvan at chess (ground floor)"))
 		txt+="\n"+binds.local("Vrei să joci cu mine? Mai bate-l pe ","Want to play me? First beat ")+binds.local(" și pe "," and ").join(missing)+"."
@@ -2198,7 +2233,7 @@ func set_arena(secret_mode,id=5):
 		captive.hide()
 	else:
 		host.show()
-		captive.show()
+		captive.visible=data.caiac
 		seat_guests(current_day())
 
 func rematch_for(id,bet):
@@ -3840,7 +3875,7 @@ func resolve_stats(won):
 		reset_props()
 		var prior=data
 		data=NEW.duplicate(true)
-		for k in ["tutorial","ending","memories","totals","ng_plus","found_cards","badges","rivals","friendship","pages","chess","elo","coins","mocan","somes","ian","soup","curse"]:data[k]=prior[k]
+		for k in ["tutorial","ending","memories","totals","ng_plus","found_cards","badges","rivals","friendship","pages","chess","elo","coins","mocan","somes","caiac","ian","soup","curse"]:data[k]=prior[k]
 		reset_bathroom()
 		if data.mocan:data.unlocked.append(22)
 		Bank.restore(data)
@@ -4017,6 +4052,9 @@ var inside_bath=false
 var aftertaste=0.0
 const TUNES=["Cojoc","Scantei","Craii","Hora","Cantec","Zori","Sarbatoare","Miza","Cartofor","Prag","Ulita","Rocada","Vr","Fierar","Pivnita","Hangiu1","Cipri","Brau","PeLoc","Batuta"]
 func sync_prison():
+	sync_mocan(data.caiac)
+	captive.visible=data.caiac and not secret_fight
+	TARGETS.Zavor[2]=binds.local("Petruț  ·  Vorbește","Petruț  ·  Talk") if data.caiac else binds.local("Temnița goală","Empty cell")
 	captive.position=Vector3(-14.18,-2.162,16.14) if freed() else Vector3(-13.184,4.882,-.83)
 	if freed():
 		door("Zavor",true,true)
@@ -4024,7 +4062,7 @@ func sync_prison():
 	else:captive.modulate=Color(.53,.77,.94)
 
 func free_petrut():
-	if not can_play_endings() or not doors.Zavor or not can_key() or freed():return
+	if not data.caiac or not can_play_endings() or not doors.Zavor or not can_key() or freed():return
 	var gifts=[]
 	for i in [3,6,4,5,0,1,2]:
 		if not data.sins.has(i):
@@ -4323,6 +4361,13 @@ func cipri_talk():
 	chat_next()
 
 func meet(k):
+	if k in ["Zavor","Martor"]:
+		# The peephole opens on the empty cell or on the prisoner’s menu.
+		visit(k)
+		return
+	if k=="Liber" and not data.caiac:
+		empty_cell()
+		return
 	if k in leisure.furniture:
 		leisure.act(k)
 		return
@@ -5191,7 +5236,9 @@ func at_window(k):
 	if data.lost:
 		say("Întâi spală-te la oglindă. Apoi cere oferta zilei la bar.",4.)
 		return
-	if 20 in data.unlocked or not locked_inside() or k!="Salt"+str(data.vow):
+	if 20 in data.unlocked and in_campaign():
+		panel("Someș Kayak Racing",binds.local("Mașina a plecat. De aici se vede poteca spre ponton.","The car is gone. You can see the path down to the dock."),[[binds.local("Cobor la ponton","Go to the dock"),river_return],["Las geamul",leave]],"SOMEȘ")
+	elif 20 in data.unlocked or not locked_inside() or k!="Salt"+str(data.vow):
 		panel("Interzis sărit geamul beat",ian_hint(),[["Las geamul",leave]],"DRUMUL LUI IAN")
 	else:
 		person=k
@@ -5371,6 +5418,7 @@ func preview_ending(point:int,home:bool):
 		data.somes=true
 		data.unlocked.append(22)
 	if point in [EndingPoint.LOCK,EndingPoint.PRISONER,EndingPoint.BANK_FILM]:
+		data.caiac=true
 		data.keys.append_array(["Purcar_invins","Martor"])
 	if point in [EndingPoint.PRISONER,EndingPoint.BANK_FILM]:
 		data.keys.append_array(["opened_Zavor","Petruț_liber"])

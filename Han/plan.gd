@@ -23,6 +23,16 @@ var lowpass:AudioEffectLowPassFilter
 const CAST_IDS=["Nicu","Robi","Matei","Bora","Purcar","Petrut","Cipri","Mocan"]
 const CAST_NAMES=["Nicu","Robi","Matei Ciorbaru","Bogdan Bora","Purcar","Petruț","St. Prinț Moghior Cipri","Mocan"]
 var cast_art=[]
+var mocan_living:SpriteFrames
+var mocan_marked:SpriteFrames
+
+func sync_mocan(marked):
+	var art=mocan_marked if marked else mocan_living
+	cast_art[7]=art
+	if $Bolta/Mocan.sprite_frames!=art:
+		$Bolta/Mocan.sprite_frames=art
+		idle($Bolta/Mocan)
+
 var seats=[0,2,1]
 var opponent="Nicu"
 var last_actor := 5.0
@@ -94,7 +104,9 @@ func setup_world():
 		cast_art.append(gestures.Frames.build(id,original))
 	host.sprite_frames=cast_art[4]
 	captive.sprite_frames=cast_art[5]
-	$Bolta/Mocan.sprite_frames=cast_art[7]
+	mocan_marked=cast_art[7]
+	mocan_living=gestures.Frames.living_mocan(load("res://Distributie/Mocan.tres"))
+	sync_mocan(false)
 	room.get_node("Martor").hide()
 	actor.play("asteptare")
 	set_bounds()

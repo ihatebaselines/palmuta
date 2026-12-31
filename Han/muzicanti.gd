@@ -123,7 +123,7 @@ func location():
 	if h.mode=="intro" and h.intro<20.2:return ""
 	if h.mode=="vis":
 		if not h.bar.world:return ""
-		if h.bar.dream_id==h.bar.FOREST:return "woods"
+		if h.bar.dream_id in [h.bar.FOREST,h.bar.RIVER]:return "woods"
 		return "arcade" if h.bar.world.state in ["arcade","out"] else "lab"
 	if h.mode=="fuga":return "chase"
 	if h.mode=="film" and h.cutscene and h.cutscene.index in [h.Route.HOME,h.Route.BANK]:return ""

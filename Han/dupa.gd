@@ -132,7 +132,7 @@ func absent(id):
 	return (id==1 and sleep.visible) or (id==0 and shower.visible)
 
 func _process(dt):
-	mocan.visible=h.data.mocan and not h.data.lost and h.seats[0]!=7
+	mocan.visible=(h.data.mocan or h.data.caiac) and not h.data.lost and h.seats[0]!=7
 	guest.visible=h.data.day<3 and h.seats[0] not in [6,7] and (h.seats[0]!=0 or (not h.game_view and not h.cinematic and h.mode=="walk") or h.person=="Cipri")
 	flask_on_table.visible=guest.visible or (h.seats[0]==6 and not h.secret_fight)
 	if not shower.visible or h.cam.global_position.distance_squared_to(BATH)>20.:return

@@ -70,7 +70,22 @@ static func bar_clips(book):
 	clip(book,"toarna",[ [shots[3],3.4],[shots[4],8.3],[shots[3],2.1],[shots[5],6.2],[rest,1.] ])
 	clip(book,"carpa",[ [shots[6],2.8],[shots[7],1.8],[shots[8],3.],[shots[7],1.8],[shots[6],2.9],[shots[7],1.8],[shots[8],3.],[shots[7],2.1],[rest,1.] ])
 
-static func build(id,source):
+# Same six cells and timings as Mocan.tres. Use private AtlasTextures so
+# changing slots never changes the original sheet or the race flashback.
+static func living_mocan(source):
+	var book=source.duplicate()
+	var cells={}
+	for action in book.get_animation_names():
+		for i in book.get_frame_count(action):
+			var old=book.get_frame_texture(action,i)
+			if not cells.has(old):
+				var tex=old.duplicate()
+				tex.atlas=preload("res://Distributie/Mocan-Viu.png")
+				cells[old]=tex
+			book.set_frame(action,i,cells[old],book.get_frame_duration(action,i))
+	return build(7,book,true)
+
+static func build(id,source,living=false):
 	var book=source.duplicate()
 	if id==5:new_keykeeper(book)
 	if id==4:bar_clips(book)
@@ -88,6 +103,12 @@ static func build(id,source):
 	var reach=crop(REACH,box[0],box[1],box[2],box[3],496)
 	reach.set_meta("extended",true)
 	if id==6:ready=crop(REACH,832,835,1253,1240,495)
+	if living:
+		# The shared gesture sheets already show the river marks.
+		glance=idle
+		wipe=blink
+		cheers=book.get_frame_texture("ceasca",1)
+		reach=book.get_frame_texture("palma",2)
 	var mark=book.get_frame_texture("gest",1)
 	var fist=book.get_frame_texture("nervi",1)
 	if id==0:

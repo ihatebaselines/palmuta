@@ -39,6 +39,10 @@ const OFFSET=Vector3(132,0,0)
 
 
 const SPLIT=29.984
+# Both vaults line up with the 1.874 m post spacing in Blender/fuga.py.
+const RIVER_SPLIT=30*1.874
+const EXITS=[SPLIT,RIVER_SPLIT]
+var vault_z=SPLIT
 var trial=false
 var launch
 var launch_dir
@@ -58,10 +62,11 @@ func open_fence():
 			var points=surf[Mesh.ARRAY_VERTEX]
 			for j in points.size():
 				var p=points[j]
-				var d=absf(p.z-SPLIT)
-				if d>1.82 or p.y<.34 or p.y>1.23 or absf(p.x-center(p.z)-4.244)>.42:continue
-				p.y=.31+(p.y-.31)*.17
-				p.z+=.14*signf(p.z-SPLIT)
+				if p.y<.34 or p.y>1.23 or absf(p.x-center(p.z)-4.244)>.42:continue
+				for station in EXITS:
+					if absf(p.z-station)>1.82:continue
+					p.y=.31+(p.y-.31)*.17
+					p.z+=.14*signf(p.z-station)
 				points[j]=p
 			surf[Mesh.ARRAY_VERTEX]=points
 		cut.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,surf)
@@ -71,8 +76,11 @@ func open_fence():
 	blue.emission_enabled=true
 	blue.emission=Color("31d6ff")
 	blue.emission_energy_multiplier=1.5
+	for opening in EXITS:mark_opening(opening,blue)
+
+func mark_opening(opening,blue):
 	for edge in [-1,1]:
-		var station=SPLIT+1.874*edge
+		var station=opening+1.874*edge
 		var stump=Vector3(center(station)+4.244,1.18,station)
 		for j in 3:
 			var knot=MeshInstance3D.new()
@@ -105,12 +113,19 @@ func rehearse():
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	drive()
 
+func nearby_exit():
+	if state=="run":
+		for opening in EXITS:
+			if z>opening-6.3 and z<opening+2.35:return opening
+	return 0.
+
 func at_fence():
-	return state=="run" and z>SPLIT-6.3 and z<SPLIT+2.35 and x-center(z)>.72
+	return nearby_exit()>0. and x-center(z)>.72
 
 func jump_fence():
 	if not at_fence():return
 	elapsed=0.
+	vault_z=nearby_exit()
 	state="vault"
 	warning.hide()
 	indicator.text=""
@@ -119,7 +134,7 @@ func jump_fence():
 	h.cue("Hus",-3.,.76)
 
 func vault():
-	var dest=Vector3(center(SPLIT)+4.244,1.59,SPLIT)
+	var dest=Vector3(center(vault_z)+4.244,1.59,vault_z)
 	var f=smoothstep(.0,1.04,elapsed)
 	var spot=launch.lerp(dest+Vector3(2.,0,0.),f)
 	if h.motion==0:spot.y+=sin(f*PI)*.92
@@ -131,7 +146,7 @@ func vault():
 	if elapsed>=1.04:
 		cleanup()
 		trial=false
-		h.bar.play_dream(h.bar.FOREST)
+		h.bar.play_dream(h.bar.RIVER if vault_z==RIVER_SPLIT else h.bar.FOREST)
 
 func center(d):
 	var edge=clampf(minf((d-11.)/13.,(175.-d)/15.),0.,1.)
@@ -244,6 +259,8 @@ func drive():
 	bottle.show()
 	for i in 2:
 		var ch=chasers[i]
+		# Petruț cannot be in the car while locked upstairs.
+		ch.sprite_frames=h.cast_art[1 if i and h.data.caiac and not h.freed() else (5 if i else 0)]
 		ch.position=Vector3(-.338 if i==0 else .338,1.101,.896)
 		ch.pixel_size=.00116
 		ch.play("ras")
@@ -254,7 +271,7 @@ func drive():
 	state="back"
 	elapsed=0.
 	h.voice(0)
-	indicator.text="Nicu    ·    Petruț, ține-te! A sărit pe geam!"
+	indicator.text="Nicu    ·    %s, ține-te! A sărit pe geam!"%("Robi" if h.data.caiac and not h.freed() else "Petruț")
 	h.cam.fov=51.
 
 func turn(delta):
@@ -340,6 +357,8 @@ func tick(dt):
 			trust=steps+1.93
 			if pace>1.:h.sound("pas",-7)
 		indicator.text="Ține %s ca să fugi   ·   %s / %s în curbe   ·   Mouse pentru direcție"%[h.binds.text(KEY_W),h.binds.text(KEY_A),h.binds.text(KEY_D)] if elapsed<3.1 else ("Asta e casa mea!" if z>169 else "Depărtează-te de gard!" if scrape>0. else "Mașina e aproape!" if gap<7. else "")
+		if nearby_exit()==RIVER_SPLIT:
+			indicator.text=h.binds.local("Someș Kayak Racing    ·    Stânga la panglici    ·    %s  Sari gardul","Someș Kayak Racing    ·    Left at the ribbons    ·    %s  Vault")%h.binds.text(KEY_SPACE)
 		warning.text="CASA  21   ·   %d m     ◆     MAȘINA   ·   %d m     ◆     %s  PRIVIRE ÎNAPOI     ·     ESC  RENUNȚĂ"%[maxi(0,ceili(distance_at(HOME)-mileage)),maxi(0,ceili(gap-3.36)),h.binds.text(KEY_C)]
 	else:
 		gap=6.7+1.3*(1.-smoothstep(0.,2.42,elapsed))
@@ -395,13 +414,14 @@ func collect():
 	start_pos=bottle.position
 
 func show_car():
-	h.voice(5)
+	var driver=1 if h.data.caiac and not h.freed() else 5
+	h.voice(driver)
 	var base=Vector3(x,0,z)
 	car.position=Vector3(center(z-4.91),.026,z-4.91)
 	car.rotation.y=atan2(x-car.position.x,4.91)
 	h.cam.fov=44.
 	put_camera(base+Vector3(.16,1.417,-.47),car.position+Vector3(0,1.157,1.17))
-	indicator.text="Petruț    ·    Lasă cheia. Te ducem noi. Urcă!" if victory else "Petruț    ·    Urcă, mă! Până la han. Data viitoare fugi mai tare."
+	indicator.text=h.CAST_NAMES[driver]+"    ·    "+("Lasă cheia. Te ducem noi. Urcă!" if victory else "Urcă, mă! Până la han. Data viitoare fugi mai tare.")
 
 func arrival():
 	if state=="bottle":

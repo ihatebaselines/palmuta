@@ -17,7 +17,7 @@ static func has_key(d, count):
 	return seven(d, count) and "Purcar_invins" in d.keys and "Martor" in d.keys
 
 static func freed(d, count):
-	return has_key(d, count) and "Petruț_liber" in d.keys
+	return d.get("caiac",false) and has_key(d, count) and "Petruț_liber" in d.keys
 
 static func available(d, count, id):
 	match id:

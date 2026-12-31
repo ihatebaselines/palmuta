@@ -74,6 +74,7 @@ func campaign():
 			h.person="Pat1"
 			await h.sleep_now()
 			check(h.data.alcohol==0 and h.data.night_cap==83+3*day,"morning")
+	h.data.caiac=true
 	h.data.mocan=true
 	h.set_arena(true,7)
 	for i in 24:

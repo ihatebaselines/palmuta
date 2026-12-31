@@ -147,7 +147,7 @@ func table():
 	if h.actor.animation=="pandeste" and h.actor.frame==0 and d<.72:
 		var phase=fposmod(d,.216)
 		var dip=smoothstep(.031,.158,phase)*(1.-smoothstep(.162,.216,phase))
-		wrist.tap(h.seats[0],h.cam,dip if d<.648 else 0.)
+		if h.actor.sprite_frames!=h.mocan_living:wrist.tap(h.seats[0],h.cam,dip if d<.648 else 0.)
 		if taps<3 and d>=.153+.216*taps:
 			h.cue("carte",-20.,1.43+.06*taps)
 			taps+=1

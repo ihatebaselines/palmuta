@@ -1,0 +1,5 @@
+# Aspiratorul de la han
+
+Aspirator cu cuvă pe roți din anii 2010, inspirat de formatul compact [HVR160](https://numatic.com/products/henry-hvr160/) de 320 × 340 × 345 mm. [Fișa tehnică](https://cdn.numatic.com/wp-content/uploads/916600-HVR160-Data-Sheet.pdf) și fotografiile cu [accesorii](https://www.myhenry.com/media/magefan_blog/7._Red_Henry_HVR160_On-board_Tool_Storage_.jpg) ghidează proporțiile. Referințele locale de atelier sunt opționale și excluse din export.
+
+Carcasă de plastic vișiniu, bandă din cauciuc, capac bombat, mâner arcuit, întrerupător, fante de răcire, două roți mari cu butuci, role mici, mufă frontală de furtun, țeavă telescopică de inox, racord pivotant, patină cu perie și pedală. Muchii lustruite de folosință. Fără marcă. La joc se vede de la înălțimea ochilor. Peria stă pe covor în timp ce mânerul se rotește și urmărește mâna lui Bora. Furtunul și cablul urmăresc racordurile în joc. Buget de 12.000 triunghiuri, materiale comune, fără texturi unice sau coliziuni noi.

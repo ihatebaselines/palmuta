@@ -29,7 +29,7 @@ func setup(game):
 	process_priority=10
 func _process(_dt):
 	if h.get_viewport().disable_3d or not h.room.get_node("ArgintViu").is_visible_in_tree():return
-	var viewer=h.cam.global_position
+	var viewer=h.visions.reflection(h.cam.global_position)
 	for pos in centers:
 		var d=viewer-pos
 		if d.x<.065 or d.length_squared()>11.0 or absf(d.z)>1.64:continue

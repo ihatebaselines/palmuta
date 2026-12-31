@@ -2,7 +2,8 @@ extends RefCounted
 # Seconds, shared with the seeded campaign benchmark. Diminishing returns
 # apply to the sum, so buying the page first gives no ordering advantage.
 const SATURATION=[0.,.20,.085]
-const SHIFT=[0.,.0,.0]
+const SHIFT=[0.,.02,.065]
+const PALM=[5,4,3]
 const FLOOR=[.455,.365,.251]
 static func help(mode,raw):
 	var scale=SATURATION[mode]

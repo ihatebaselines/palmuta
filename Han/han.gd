@@ -72,7 +72,7 @@ var pact=-1
 const Route=preload("res://Han/drumul.gd")
 const L=preload("res://Han/legende.gd")
 const Bank=preload("res://Han/venit.gd")
-const NEW={"tutorial":false,"paths":{},"played":[],"purse":{},"relief_ml":0,"totals":History.EMPTY,"ng_plus":false,"found_cards":[],"badges":[],"unlit":[],"rivals":{},"friendship":{},"ian":false,"soup":false,"curse":false,"mocan":false,"somes":false,"mix_version":2,"shot_heat":0,"aromas":[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.],"route_version":Route.VERSION,"bilet":false,"memories":[],"pages":[],"elo":1200,"chess":[],"rest":false,"alcohol":0,"night_cap":80,"special_run":false,"shots":0,"bronze":false,"vow":0,"paintings":{},"hard":false,"day":0,"level":1,"xp":0,"bonus_levels":0,"coins":52,"streak":0,"losses":0,"sins":[],"unlocked":[0,1,11],"stories":[],"keys":[],"ending":[],"drink":0,"slots":2,"chats":{},"previous_topic":-1,"sin_levels":{},"card_levels":{},"bonus":false,"lost":false,"seen":false,"told":false,"wins":0,"evidence":false}
+const NEW={"tutorial":false,"paths":{},"played":[],"purse":{},"relief_ml":0,"totals":History.EMPTY,"ng_plus":false,"found_cards":[],"badges":[],"unlit":[],"rivals":{},"friendship":{},"ian":false,"soup":false,"curse":false,"mocan":false,"somes":false,"mix_version":2,"flavours":{},"shot_heat":0,"aromas":[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.],"route_version":Route.VERSION,"bilet":false,"memories":[],"pages":[],"elo":1200,"chess":[],"rest":false,"alcohol":0,"night_cap":80,"special_run":false,"shots":0,"bronze":false,"vow":0,"paintings":{},"hard":false,"day":0,"level":1,"xp":0,"bonus_levels":0,"coins":52,"streak":0,"losses":0,"sins":[],"unlocked":[0,1,11],"stories":[],"keys":[],"ending":[],"drink":0,"slots":2,"chats":{},"previous_topic":-1,"sin_levels":{},"card_levels":{},"bonus":false,"lost":false,"seen":false,"told":false,"wins":0,"evidence":false}
 var data=NEW.duplicate(true)
 var target=""
 var person=""
@@ -178,6 +178,8 @@ func _ready():
 	album.setup(self)
 	bilan.setup(self)
 	lesson.setup(self)
+	program.setup(self)
+	visions.setup(self)
 	title_screen()
 	if get_tree().root.has_meta("plm_shown"):
 		get_tree().root.remove_meta("plm_shown")
@@ -871,6 +873,7 @@ func _process(dt):
 	aftertaste=maxf(0,aftertaste-dt*.063)
 	rolls=lerpf(rolls,clampf(pressure,0.,2.),1-exp(-dt*(3.3 if pressure>rolls else 2.45)))
 	if mode!="film":film.set_shader_parameter("ameteala",rolls)
+	visions.tick(dt,pressure)
 	var at_table_now=game_view or offer_music
 	if at_table_now and duel_set.size()>1 and track_ending():
 		duel_set.append(duel_set.pop_front())
@@ -917,6 +920,8 @@ func focus_world():
 	var best=.758
 	var choice=""
 	for k in TARGETS:
+		if k=="Fan" and (not program.searcher.visible or (program.hunt_time>7. and player.position.z<3.7)):continue
+		if k=="Aspirator" and not program.cleaner.visible:continue
 		if not leisure.can_use(k):continue
 		if k in gestures.props.ITEMS and not gestures.props.available():continue
 		if k=="Mita" and not breeze.cat.approachable():continue
@@ -1199,12 +1204,16 @@ func conversation(k):
 	player_badge.show()
 	meter.hide()
 
+var visions=preload("res://Han/vedenii.gd").new()
+var program=preload("res://Han/dupa_program.gd").new()
 var walk_return=Transform3D.IDENTITY
 func visit(k):
 	if k=="Toaleta":
 		if needs_bathroom():take_break(false)
 		else:say(binds.local("Deocamdată n-am nevoie.","No need right now."),2.)
 		return
+	if k=="Andi":program.disturb()
+	if program.chat(k):return
 	if details.use_action(k):return
 	if k in CLARITY_ITEMS:
 		clarity_page(k)
@@ -2387,7 +2396,7 @@ func start_challenge(deal):
 	if (not data.hard or duel_side or seats[0]==7) and sparring<0:
 		duel_entry={ "coins":data.coins, "spent":data.totals.spent,
 			"alcohol":data.alcohol, "night_cap":data.night_cap,
-			"aromas":data.aromas.duplicate(), "tarot":data.friendship.get("tarot",-1) }
+			"aromas":data.aromas.duplicate(),"flavours":data.flavours.duplicate(), "tarot":data.friendship.get("tarot",-1) }
 	evolved=false
 	pact=deal
 	prime_scores(false)
@@ -2904,7 +2913,7 @@ func ai_choice(free,largest=false):
 	return mind.guess(free,{},largest)
 
 func palm_bonus():
-	return 3 if not data.hard else 2
+	return Pace.PALM[pace_mode()]
 
 func take_value(n,for_me):
 	var v=doses[n]
@@ -3767,6 +3776,7 @@ func easy_loss():
 		data.alcohol=duel_entry.alcohol
 		data.night_cap=duel_entry.night_cap
 		data.aromas=duel_entry.aromas
+		data.flavours=duel_entry.flavours
 		if duel_entry.tarot>=0:data.friendship.tarot=duel_entry.tarot
 		duel_entry.clear()
 	if seats[0]!=7 and not duel_side:data.losses+=1
@@ -4637,6 +4647,13 @@ var mix_b=Vector4.ZERO
 var mix_c=Vector4.ZERO
 
 func restore_mix(legacy=false):
+	var previous=data.get("flavours",{})
+	data.flavours={}
+	if previous is Dictionary:
+		for key in previous:
+			if not str(key).is_valid_int() or int(key)<0 or int(key)>=GLASS_STYLE.size():continue
+			if typeof(previous[key]) in [TYPE_INT,TYPE_FLOAT] and is_finite(previous[key]):
+				data.flavours[int(key)]=clampf(previous[key],0.,1.)
 	if not data.aromas is Array:data.aromas=[]
 	# Preserve the original eight doses when upgrading older saves.
 	data.aromas.resize(EFFECTS.size())
@@ -4648,9 +4665,13 @@ func restore_mix(legacy=false):
 		data.aromas[i]=dose
 	if data.lost or (data.alcohol==0 and data.shot_heat==0):
 		data.aromas.fill(0.)
+		data.flavours.clear()
 	elif data.aromas.max()==0.:
 		if data.alcohol:remember_glass(data.drink,data.alcohol)
 		for j in ceili(data.shot_heat/15.):add_shot(j+1)
+
+	elif data.flavours.is_empty() and data.drink>=0 and data.drink<GLASS_STYLE.size():
+		data.flavours[data.drink]=data.aromas[GLASS_STYLE[data.drink]]*.01
 
 func glass_gain(id,points):
 	var strength=potency(id)
@@ -4659,7 +4680,9 @@ func glass_gain(id,points):
 func remember_glass(id,points=10.):
 	if id<0 or id>=GLASS_STYLE.size() or points<=0:return
 	var k=GLASS_STYLE[id]
-	data.aromas[k]=minf(100.,data.aromas[k]+glass_gain(id,points))
+	var gain=glass_gain(id,points)
+	data.aromas[k]=minf(100.,data.aromas[k]+gain)
+	data.flavours[id]=minf(1.,data.flavours.get(id,0.)+gain*.01)
 
 func add_shot(n):
 	remember_glass(0,7)
@@ -4673,6 +4696,7 @@ func dilute(before,now):
 	data.shot_heat=maxi(0,data.shot_heat+mini(0,now))
 	var fraction=clampf(float(maxi(0,now)+data.shot_heat)/maxf(1.,total),0.,1.)
 	for k in EFFECTS.size():data.aromas[k]*=fraction
+	for id in data.flavours:data.flavours[id]*=fraction
 	aftertaste*=fraction
 
 func mix_lenses():
@@ -5177,6 +5201,7 @@ func sober_up():
 	data.shot_heat=0
 	data.alcohol=0
 	data.aromas.fill(0.)
+	data.flavours.clear()
 	aftertaste=0.
 	me=0
 	sample_id=-1
@@ -5406,6 +5431,7 @@ func dizzy_mode():
 	if test_day<0:practice_snapshot(mode=="menu")
 	test_day=-1
 	dizzy_test=true
+	data.flavours.clear()
 	data=NEW.duplicate(true)
 	for k in EFFECTS.size():data.aromas[k]=clampf(100.*test_mix[k],0.,100.)
 	aftertaste=0.
@@ -5469,6 +5495,7 @@ func take_break(nap):
 		data.shot_heat=floori(data.shot_heat*.5)
 		var factor=.5 if data.alcohol+data.shot_heat>0 else 0.
 		for i in EFFECTS.size():data.aromas[i]*=factor
+		for id in data.flavours:data.flavours[id]*=factor
 		aftertaste=0.
 		me=data.alcohol
 		sound("Taina",-8)

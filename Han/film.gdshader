@@ -2,6 +2,10 @@ shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D scena: hint_screen_texture,repeat_disable,filter_linear_mipmap;
 #include "res://Han/optica.gdshaderinc"
+// Exploration only. Keep the chess projection and its hit test identical.
+uniform vec4 haze=vec4(0.); // peripheral loss, pulse, memory gap, breath
+uniform vec4 spirits=vec4(0.); // river, gravity, summer, moon
+uniform vec2 inertia=vec2(0.);
 uniform bool chess_hover=false;
 uniform float somnolenta=0.;
 uniform float tension=0.;
@@ -19,6 +23,14 @@ void fragment(){
  vec3 light,transmission;
  float blink;
  vec2 uv=map_lens(SCREEN_UV,aspect,amount,bend,echo,light,transmission,blink);
+ if(haze.x>0.){
+  float wave=sin(p.x*19.+TIME*2.7)*sin(7.*p.y+TIME);
+  float floor_waves=smoothstep(.03,.46,p.y)*wave;
+  uv+=inertia+vec2(.004,.012)*haze.w*floor_waves;
+  uv+=p*edge*(haze.y*.03+haze.w*.016*sin(TIME*1.52+9.*p.y));
+  uv+=vec2(-p.y,p.x)*spirits.y*(.024+.04*sin(TIME*1.6))*edge;
+  uv=mirror_uv(uv);
+ }
  vec3 c=textureLod(scena,uv,0.).rgb;
  if(dot(deplasare,deplasare)>0.0000001){
   vec2 step_uv=deplasare*mix(.18,1.,smoothstep(.09,.74,length(p*aspect)));
@@ -48,6 +60,16 @@ void fragment(){
    light+=dose*mix_b.y*gold*vec3(1.42,.84,.16);
   }
   c=(c*clamp(transmission,vec3(.06),vec3(1.))+light/(1.+.42*max(light,vec3(0.))))*blink;
+ }
+ if(haze.x>0.){
+  float pool=sin(uv.x*38.+TIME+sin(uv.y*44.+TIME))+sin(uv.y*27.+TIME*1.67+sin(uv.x*22.));
+  float lace=pow(max(0.,1.-abs(pool)*.82),5.);
+  c+=spirits.x*vec3(.12,.29,.35)*lace*(.36+edge);
+  c+=spirits.y*edge*vec3(.18,.012,.22);
+  c=mix(c,c*vec3(1.23,1.08,.88)+vec3(.07,.04,.0),spirits.z);
+  c=mix(c,c*vec3(.68,.87,1.28)+vec3(.02,.04,.08),spirits.w);
+  c=mix(c,g,.56*haze.w*edge*(.5+.5*sin(TIME*1.82)));
+  c*=(1.-haze.z)*(1.-.84*edge*edge*haze.x);
  }
  c+=vec3(.26,.088,.011)*val*mask;
  c*=1.-mask*(vinieta+bezna*.48);

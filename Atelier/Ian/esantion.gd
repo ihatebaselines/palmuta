@@ -62,7 +62,7 @@ func go():
 		sorted.append(times)
 	var drinks=[]
 	for i in 31:drinks.append(h.potency(i))
-	var config={"slaps":sorted,"dose":drinks,"limit":h.Book.LIMITS,"tolerance":h.L.TOLERANCE,"prize":h.Bank.PRIZES,"bonus":h.Bank.HAND_PRIZES,"minimum":h.R.MIN,"cost":h.COST,"sat":h.Pace.SATURATION,"shift":h.Pace.SHIFT,"floor":h.Pace.FLOOR,"ian":h.Rematch.EARLY_TOLERANCE,"ai_rank":h.L.AI_RANK,"sins":h.PRICES}
+	var config={"slaps":sorted,"dose":drinks,"limit":h.Book.LIMITS,"tolerance":h.L.TOLERANCE,"prize":h.Bank.PRIZES,"bonus":h.Bank.HAND_PRIZES,"minimum":h.R.MIN,"cost":h.COST,"palm":h.Pace.PALM,"sat":h.Pace.SATURATION,"shift":h.Pace.SHIFT,"floor":h.Pace.FLOOR,"ian":h.Rematch.EARLY_TOLERANCE,"ai_rank":h.L.AI_RANK,"sins":h.PRICES}
 	var file=FileAccess.open("res://Atelier/Ian/esantion.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(config))
 	file.close()
